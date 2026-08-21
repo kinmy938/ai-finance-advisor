@@ -503,6 +503,111 @@
         }
 
         .print-header { display: none; }
+    
+        /* Implementation blueprint readability */
+        .blueprint-panel {
+            padding: 28px !important;
+        }
+        .blueprint-header {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center !important;
+            gap: 24px !important;
+            padding-bottom: 20px !important;
+            margin-bottom: 24px !important;
+        }
+        .blueprint-summary {
+            justify-self: end;
+            width: fit-content;
+            max-width: 520px;
+            padding: 10px 16px !important;
+            border-radius: 12px !important;
+            line-height: 1.6;
+            text-align: right;
+            white-space: normal;
+        }
+        .blueprint-stage-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 20px !important;
+            margin-bottom: 20px !important;
+            align-items: stretch;
+        }
+        .blueprint-stage-card {
+            padding: 20px !important;
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .blueprint-stage-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start !important;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px !important;
+        }
+        .blueprint-stage-title {
+            font-size: 1rem !important;
+            line-height: 1.55;
+            margin-top: 10px !important;
+        }
+        .blueprint-stage-details {
+            font-size: 0.875rem !important;
+            line-height: 1.8 !important;
+            margin-top: 12px !important;
+        }
+        .blueprint-stage-output {
+            font-size: 0.8rem !important;
+            line-height: 1.65;
+            margin-top: 16px !important;
+            padding-top: 12px !important;
+        }
+        .blueprint-parallel-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 16px !important;
+            padding-top: 20px !important;
+        }
+        .blueprint-parallel-card {
+            padding: 16px !important;
+            min-height: 92px;
+            display: grid !important;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: start !important;
+            gap: 12px !important;
+        }
+        .blueprint-parallel-text {
+            font-size: 0.875rem !important;
+            line-height: 1.75;
+        }
+        @media (max-width: 1024px) {
+            .blueprint-stage-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .blueprint-stage-card {
+                min-height: 0;
+            }
+        }
+        @media (max-width: 768px) {
+            .blueprint-panel {
+                padding: 20px !important;
+            }
+            .blueprint-header {
+                grid-template-columns: 1fr;
+                gap: 14px !important;
+            }
+            .blueprint-summary {
+                justify-self: stretch;
+                width: auto;
+                max-width: none;
+                text-align: left;
+            }
+            .blueprint-parallel-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
     </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1183,8 +1288,8 @@
         <section style="margin-top: 36px;" class="space-y-6">
             
             <!-- Section 1: 3-Stage Implementation Blueprint -->
-            <div class="card card-navy-top" style="background: #ffffff;">
-                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2" style="border-bottom: 1.5px solid var(--slate-200); padding-bottom: 14px; margin-bottom: 18px;">
+            <div class="card card-navy-top blueprint-panel" style="background: #ffffff;">
+                <div class="blueprint-header" style="border-bottom: 1.5px solid var(--slate-200);">
                     <div>
                         <span class="tag-pill bg-navy text-white">
                             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-8 14H7v-4h4m6 4h-4V7h4Z"/></svg>
@@ -1192,79 +1297,79 @@
                         </span>
                         <h3 class="text-lg md:text-xl font-bold text-slate-900" style="margin-top: 4px;">AI 財務工具導入藍圖與推進時程</h3>
                     </div>
-                    <div class="text-xs text-slate-600 font-bold bg-slate-100 py-1 px-3 rounded-full">
+                    <div class="blueprint-summary text-xs text-slate-600 font-bold bg-slate-100">
                         核心導入期：約 3～6 個月 ｜ 效益追蹤期：上線後持續 3～6 個月
                     </div>
                 </div>
 
                 <!-- 3-Stage Flow Cards + 2 Parallel Tracks -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                <div class="blueprint-stage-grid">
                     <!-- Phase 1: 評估與準備期 -->
-                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                    <div class="blueprint-stage-card rounded-lg bg-slate-50 border border-slate-200">
                         <div>
-                            <div class="flex justify-between items-center mb-2">
+                            <div class="blueprint-stage-heading">
                                 <span class="tag-pill bg-navy text-white">階段一：評估與準備</span>
                                 <span class="tag-pill bg-red-light text-red">3-6 週</span>
                             </div>
-                            <div class="text-sm font-bold text-slate-900 mt-1">① 數據清理 ＆ ② 系統流程盤點</div>
-                            <div class="text-xs text-slate-600 mt-2 leading-relaxed">
+                            <div class="blueprint-stage-title font-bold text-slate-900">① 數據清理 ＆ ② 系統流程盤點</div>
+                            <div class="blueprint-stage-details text-slate-600">
                                 • 確認客戶/廠商主檔一致性，消除合併儲存格<br>
                                 • 盤點 ERP/POS/發票 API 串接規格與重組需求
                             </div>
                         </div>
-                        <div class="text-2xs text-navy font-bold mt-3 pt-2 border-t border-slate-200">
+                        <div class="blueprint-stage-output text-navy font-bold border-t border-slate-200">
                             產出：標準化數據集 ＆ 串接規格書
                         </div>
                     </div>
 
                     <!-- Phase 2: PoC 與試點期 -->
-                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                    <div class="blueprint-stage-card rounded-lg bg-slate-50 border border-slate-200">
                         <div>
-                            <div class="flex justify-between items-center mb-2">
+                            <div class="blueprint-stage-heading">
                                 <span class="tag-pill bg-navy text-white">階段二：PoC 試點驗證</span>
                                 <span class="tag-pill bg-red-light text-red">2-4 個月</span>
                             </div>
-                            <div class="text-sm font-bold text-slate-900 mt-1">③ 概念驗證 ＆ ④ 試點導入 (Pilot)</div>
-                            <div class="text-xs text-slate-600 mt-2 leading-relaxed">
+                            <div class="blueprint-stage-title font-bold text-slate-900">③ 概念驗證 ＆ ④ 試點導入 (Pilot)</div>
+                            <div class="blueprint-stage-details text-slate-600">
                                 • 先以單一高有感工具（如發票 OCR）小規模實測<br>
                                 • 指定單一部門/門市試跑，滾動優化作業習慣
                             </div>
                         </div>
-                        <div class="text-2xs text-navy font-bold mt-3 pt-2 border-t border-slate-200">
+                        <div class="blueprint-stage-output text-navy font-bold border-t border-slate-200">
                             產出：PoC 驗證報告 ＆ 試點優化清單
                         </div>
                     </div>
 
                     <!-- Phase 3: 正式運行與追蹤 -->
-                    <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                    <div class="blueprint-stage-card rounded-lg bg-slate-50 border border-slate-200">
                         <div>
-                            <div class="flex justify-between items-center mb-2">
+                            <div class="blueprint-stage-heading">
                                 <span class="tag-pill bg-navy text-white">階段三：正式運行與優化</span>
                                 <span class="tag-pill bg-red-light text-red">持續 3-6 月</span>
                             </div>
-                            <div class="text-sm font-bold text-slate-900 mt-1">⑦ 成效追蹤與優化閉環</div>
-                            <div class="text-xs text-slate-600 mt-2 leading-relaxed">
+                            <div class="blueprint-stage-title font-bold text-slate-900">⑦ 成效追蹤與優化閉環</div>
+                            <div class="blueprint-stage-details text-slate-600">
                                 • 全面推動正式上線，取代傳統人工重複作業<br>
                                 • 每季檢討工時釋放與錯帳降幅，滾動擴充模組
                             </div>
                         </div>
-                        <div class="text-2xs text-navy font-bold mt-3 pt-2 border-t border-slate-200">
+                        <div class="blueprint-stage-output text-navy font-bold border-t border-slate-200">
                             產出：季度效益檢討報告 ＆ 擴充計畫
                         </div>
                     </div>
                 </div>
 
                 <!-- 2 Parallel Tracks (全程並行) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-200">
-                    <div class="p-3 rounded-lg bg-blue-50/70 border border-blue-200 flex items-start gap-2.5">
+                <div class="blueprint-parallel-grid border-t border-slate-200">
+                    <div class="blueprint-parallel-card rounded-lg bg-blue-50/70 border border-blue-200">
                         <span class="tag-pill bg-navy text-white shrink-0 mt-0.5" style="font-size:0.7rem;">全程並行</span>
-                        <div class="text-xs text-slate-700">
+                        <div class="blueprint-parallel-text text-slate-700">
                             <strong>⑤ 資安法遵與 AI 治理：</strong>機敏薪資/成本欄位去識別化、付款前人員雙軌覆核、確保稅務合規。
                         </div>
                     </div>
-                    <div class="p-3 rounded-lg bg-orange-50/70 border border-orange-200 flex items-start gap-2.5">
+                    <div class="blueprint-parallel-card rounded-lg bg-orange-50/70 border border-orange-200">
                         <span class="tag-pill bg-orange text-white shrink-0 mt-0.5" style="font-size:0.7rem;">全程並行</span>
-                        <div class="text-xs text-slate-700">
+                        <div class="blueprint-parallel-text text-slate-700">
                             <strong>⑥ 教育訓練與變革管理：</strong>制定標準作業 SOP、內部 FAQ 手冊，向財會同仁進行操作溝通培訓。
                         </div>
                     </div>
