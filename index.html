@@ -608,6 +608,11 @@
                 grid-template-columns: 1fr !important;
             }
         }
+    
+        .onboarding-summary-line { white-space: nowrap; }
+        @media (max-width: 960px) {
+            .onboarding-summary-line { white-space: normal; }
+        }
     </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -679,13 +684,13 @@
                         🎯 開始評估診斷
                     </button>
                     <button class="nav-tab-btn" id="tab-btn-roi" onclick="switchTab('roi')">
-                        🧮 效益試算
+                        🧮 ROI 效益試算
                     </button>
                     <button class="nav-tab-btn" id="tab-btn-matrix" onclick="switchTab('matrix')">
-                        📋 完整工具廠商矩陣資料庫
+                        📋 工具廠商資料庫
                     </button>
                     <button class="nav-tab-btn" id="tab-btn-cases" onclick="switchTab('cases')">
-                        🏆 標竿案例
+                        🏆 標竿實踐案例
                     </button>
                 </div>
             </div>
@@ -1080,9 +1085,9 @@
                             <div class="flex justify-between items-center" style="margin-bottom: 10px;">
                                 <span class="text-sm font-bold text-navy uppercase flex items-center gap-1.5">
                                     <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
-                                    工時價值 ROI 與工時價值回收期
+                                    工時價值 ROI（估算）與回收期
                                 </span>
-                                <span class="tag-pill bg-emerald-50 text-emerald" style="border: 1px solid #a7f3d0; font-size: 0.95rem;" id="out-roi-pill">工時 ROI：69%</span>
+                                <span class="tag-pill bg-emerald-50 text-emerald" style="border: 1px solid #a7f3d0; font-size: 0.95rem;" id="out-roi-pill">工時價值 ROI（估算）：69%</span>
                             </div>
                             <div class="grid grid-cols-3 gap-2 text-center" style="border-top: 1.5px solid var(--slate-200); padding-top: 12px;">
                                 <div>
@@ -1102,7 +1107,18 @@
 
                         <!-- 顧問註記 -->
                         <div style="background: var(--brand-yellow-light); border-left: 5px solid var(--brand-yellow); padding: 12px; border-radius: 8px; font-size: 0.85rem; color: var(--slate-700); line-height: 1.55;">
-                            <strong>評估備註：</strong>本試算為人力工時價值估算，不等同實際現金節省；若導入後產生加班費下降、減少增聘、委外費降低等效果，才可進一步估算實際財務效益。
+                            <strong>評估備註：</strong>本試算為人力工時價值估算，不等同實際現金節省；若導入後產生加班費下降、減少增聘、委外費降低等效果，才可另行估算實際財務效益。
+                        </div>
+
+                        <div style="background: #ffffff; border: 1px solid var(--slate-200); padding: 14px; border-radius: 8px;">
+                            <div class="text-xs font-bold text-navy" style="margin-bottom: 8px;">潛在附加效益（不納入本工時公式）</div>
+                            <div class="grid grid-cols-2 gap-2 text-2xs text-slate-700">
+                                <div class="p-2 rounded bg-slate-50 border border-slate-200">錯帳率與異常交易降低</div>
+                                <div class="p-2 rounded bg-slate-50 border border-slate-200">催收週期縮短、逾期風險下降</div>
+                                <div class="p-2 rounded bg-slate-50 border border-slate-200">庫存與資金占用下降</div>
+                                <div class="p-2 rounded bg-slate-50 border border-slate-200">罰鍰、委外、加班或融資成本下降</div>
+                            </div>
+                            <p class="text-2xs text-slate-500" style="margin-top: 8px;">僅在企業能提供實際金額或前後比較資料時，才另行納入現金 ROI 評估。</p>
                         </div>
                     </div>
                 </div>
@@ -1116,7 +1132,7 @@
                     <div>
                         <h2 class="text-lg md:text-xl font-bold text-navy flex items-center gap-2">
                             <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v4h6V5H5zm8 0v4h6V5h-6zm-8 6v4h6v-4H5zm8 0v4h6v-4h-6zm-8 6v3h6v-3H5zm8 0v3h6v-3h-6z"/></svg>
-                            完整工具廠商矩陣資料庫
+                            工具廠商資料庫
                         </h2>
                         <p class="text-xs text-slate-500" style="margin-top: 2px;">收錄指引中涵蓋之傳統 ERP、輕量雲端財會、特定用途 AI 模組廠商報價與導入效益。</p>
                         <div class="mobile-scroll-hint">
@@ -1173,7 +1189,7 @@
                         <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3m6.82 6L12 12.72 5.18 9 12 5.28 18.82 9M17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72Z"/></svg>
                         Enterprise Case Studies
                     </span>
-                    <h2 class="text-xl md:text-2xl font-bold text-slate-900" style="margin-top: 6px;">4 大標竿企業 AI 財務工具導入效益實證</h2>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-900" style="margin-top: 6px;">4 大標竿實踐案例：AI 財務工具導入效益實證</h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -1443,7 +1459,7 @@
 
     <!-- First-Time Visitor Onboarding Modal (Soft Onboarding Sheet) -->
     <div id="onboarding-modal" class="modal-overlay" style="display: none; z-index: 200;">
-        <div class="modal-box" style="max-width: 580px; padding: 26px; border-radius: 14px; border-top: 5px solid var(--brand-orange); box-shadow: 0 20px 40px rgba(0,0,77,0.22);">
+        <div class="modal-box" style="max-width: 900px; padding: 26px; border-radius: 14px; border-top: 5px solid var(--brand-orange); box-shadow: 0 20px 40px rgba(0,0,77,0.22);">
             
             <!-- Header & Badge -->
             <div class="flex items-center justify-between" style="border-bottom: 1px solid var(--slate-200); padding-bottom: 12px; margin-bottom: 16px;">
@@ -1458,29 +1474,9 @@
             <div style="margin-bottom: 14px;">
                 <div class="text-2xs font-bold text-orange uppercase tracking-wider">診斷核心原則</div>
                 <h3 class="text-lg md:text-xl font-bold text-slate-900 font-mingti" style="margin-top: 2px;">先找問題，再找工具</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                    約 <strong>3 分鐘</strong>，依您的財會管理方式與主要痛點，協助判斷適合優先導入的 AI 應用方向。
-                </p>
-            </div>
-
-            <!-- 3 Core Highlight Blocks -->
-            <div class="space-y-2.5 my-3.5">
-                <!-- Highlight 1: Deliverables -->
-                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5">
-                    <span class="text-base leading-none mt-0.5">🎯</span>
-                    <div class="text-xs text-slate-700 leading-relaxed">
-                        <strong class="text-navy">完成後可獲得：</strong>導入方向優先級、工具建議、工時價值 ROI 試算、下一步行動建議。
-                    </div>
-                </div>
-
-                <!-- Highlight 2: Zero Barrier & Neutral Advice -->
-                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5">
-                    <span class="text-base leading-none mt-0.5">📋</span>
-                    <div class="text-xs text-slate-700 leading-relaxed">
-                        <strong class="text-slate-900">不需上傳財報：</strong>只要依目前實際作業情況回答即可。系統也可能建議您<strong>先改善數位基礎，而非立即導入 AI</strong>。
-                    </div>
-                </div>
-            </div>
+                <p class="onboarding-summary-line text-sm text-slate-700" style="margin-top: 12px; padding: 12px 14px; line-height: 1.7; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px;">
+                <strong class="text-navy">不須上傳財報</strong><span class="text-slate-400">｜</span>約 <strong>3 分鐘</strong>完成，即可獲得導入方向、工具建議、ROI 試算與下一步行動建議。
+            </p>
 
             <!-- Gentle Disclaimer Note -->
             <div class="text-2xs text-slate-500 bg-slate-100/80 p-2.5 rounded border border-slate-200/60 leading-relaxed" style="margin-top: 12px;">
@@ -1580,7 +1576,7 @@
                         <div style="font-family: monospace; font-size: 0.95rem; background: var(--slate-50); padding: 6px; border-radius: 4px; margin: 6px 0; font-weight: bold; color: var(--brand-orange);">
                             H_saved = N × H × (E / 100) × 12
                         </div>
-                        <div class="text-2xs text-slate-500">換算年化全職人力當量 FTE = H_saved / 1,920 (年標準工時)。</div>
+                        <div class="text-2xs text-slate-500">換算全職人力當量 FTE = H_saved / 1,920；其中 1,920 小時為本模型採用之年工時假設（160 小時 × 12 個月）。</div>
                     </div>
 
                     <div style="background: white; border: 1.5px solid var(--slate-200); border-radius: 8px; padding: 12px; border-left: 4px solid #047857;">
@@ -1592,7 +1588,7 @@
                     </div>
 
                     <div style="background: white; border: 1.5px solid var(--slate-200); border-radius: 8px; padding: 12px; border-left: 4px solid var(--brand-red);">
-                        <div class="font-bold text-red text-xs">4. 工時價值 ROI 與估算回收期 (Productivity ROI)</div>
+                        <div class="font-bold text-red text-xs">4. 工時價值 ROI（估算）與回收期 (Productivity ROI)</div>
                         <div style="font-family: monospace; font-size: 0.95rem; background: var(--slate-50); padding: 6px; border-radius: 4px; margin: 6px 0; font-weight: bold; color: var(--brand-red);">
                             工時價值 ROI = [(V_saving - C) / C] × 100%<br>
                             估算回收期 (月) = C / (V_saving / 12)
@@ -1605,7 +1601,7 @@
                 <div style="background: var(--brand-yellow-light); border-left: 4px solid var(--brand-yellow); padding: 12px; border-radius: 6px; margin-top: 8px;">
                     <div class="font-bold text-slate-900 text-xs">💡 顧問補充說明（生產力價值 vs. 帳面現金回報）：</div>
                     <div class="text-2xs text-slate-600 mt-1 leading-relaxed">
-                        本試算屬於<strong>「內部生產力 ROI (Productivity ROI)」</strong>，反映人力從例行行政移轉至高價值決策的潛在效益。若企業欲計算<strong>「會計帳面現金 ROI」</strong>，則需僅計入實際產生的<strong>加班費減少、委外記帳費調降、不增補人力節省之支出</strong>等可實質核銷項目。
+                        本試算屬於<strong>「工時價值 ROI (Productivity ROI)」</strong>，反映人力從例行行政移轉至高價值工作的估算價值，不等同帳面現金節省。若企業欲計算<strong>「會計帳面現金 ROI」</strong>，應僅納入可實際驗證的<strong>加班費降低、不補人、委外費降低、罰鍰或錯帳損失降低、融資成本降低</strong>等項目。
                     </div>
                 </div>
             </div>
@@ -2396,7 +2392,7 @@
             document.getElementById('out-fte').innerText = `相當於釋放 ${(annualSavedHours / 1920).toFixed(2)} 個全職人力 (FTE) 價值`;
             document.getElementById('out-saving-money').innerText = `NT$ ${annualLaborSaving.toLocaleString()}`;
             document.getElementById('out-hourly-rate').innerText = `人力時薪基準約 NT$ ${Math.round(hourlyRate)} / hr`;
-            document.getElementById('out-roi-pill').innerText = `工時 ROI：${roiPercent}%`;
+            document.getElementById('out-roi-pill').innerText = `工時價值 ROI（估算）：${roiPercent}%`;
             document.getElementById('out-cost-summary').innerText = `NT$ ${cost.toLocaleString()}`;
             document.getElementById('out-saving-summary').innerText = `+ NT$ ${annualLaborSaving.toLocaleString()}`;
             document.getElementById('out-payback').innerText = `${paybackMonths} 個月`;
