@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>中小企業 AI 財務工具選擇&財會模式診斷系統 | 115年中小微企業碳健檢及AI財務培力計畫</title>
+    <title>中小企業 AI 財務工具選擇&財會模式診斷系統 | 企業級決策指引 V5.0</title>
     <style>
         /* CSS Reset & McKinsey Design System Variables */
         :root {
@@ -251,14 +251,14 @@
             padding: 8px 12px;
             border-radius: 6px;
             white-space: normal;
-            width: 230px;
+            width: 220px;
             z-index: 100;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
             border: 1px solid rgba(255, 255, 255, 0.15);
             transition: all 0.2s ease-in-out;
             pointer-events: none;
             font-weight: 500;
-            text-align: left;
+            text-align: center;
         }
         .tooltip-box::before {
             content: "";
@@ -333,12 +333,11 @@
 
         .select-card {
             border: 1.5px solid var(--slate-200);
-            border-radius: 10px;
-            padding: 18px 16px;
+            border-radius: 8px;
+            padding: 14px;
             cursor: pointer;
             transition: all 0.2s;
             background: #ffffff;
-            line-height: 1.7;
         }
         .select-card:hover {
             border-color: var(--slate-300);
@@ -446,6 +445,52 @@
             line-height: 1.45;
         }
 
+        /* 7-Step Layout */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 14px;
+        }
+        @media (min-width: 640px) {
+            .roadmap-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (min-width: 1024px) {
+            .roadmap-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+            .roadmap-step-7 {
+                grid-column: span 2 / span 2 !important;
+            }
+        }
+
+        .roadmap-card {
+            background: #ffffff;
+            border: 1.5px solid var(--slate-200);
+            border-radius: 8px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .roadmap-card:hover {
+            border-color: var(--brand-navy);
+            box-shadow: 0 4px 10px rgba(0,0,121,0.08);
+        }
+
+        .step-title-single-line {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate-900);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+        }
+
         /* Modal Overlay */
         .modal-overlay {
             position: fixed;
@@ -503,115 +548,205 @@
         }
 
         .print-header { display: none; }
-    
-        /* Implementation blueprint readability */
-        .blueprint-panel {
-            padding: 28px !important;
-        }
-        .blueprint-header {
-            display: grid !important;
-            grid-template-columns: minmax(0, 1fr) auto;
-            align-items: center !important;
-            gap: 24px !important;
-            padding-bottom: 20px !important;
-            margin-bottom: 24px !important;
-        }
-        .blueprint-summary {
-            justify-self: end;
-            width: fit-content;
-            max-width: 520px;
-            padding: 10px 16px !important;
-            border-radius: 12px !important;
-            line-height: 1.6;
-            text-align: right;
-            white-space: normal;
-        }
-        .blueprint-stage-grid {
-            display: grid !important;
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-            gap: 20px !important;
-            margin-bottom: 20px !important;
-            align-items: stretch;
-        }
-        .blueprint-stage-card {
-            padding: 20px !important;
-            min-height: 230px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .blueprint-stage-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start !important;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 12px !important;
-        }
-        .blueprint-stage-title {
-            font-size: 1rem !important;
-            line-height: 1.55;
-            margin-top: 10px !important;
-        }
-        .blueprint-stage-details {
-            font-size: 0.875rem !important;
-            line-height: 1.8 !important;
-            margin-top: 12px !important;
-        }
-        .blueprint-stage-output {
-            font-size: 0.8rem !important;
-            line-height: 1.65;
-            margin-top: 16px !important;
-            padding-top: 12px !important;
-        }
-        .blueprint-parallel-grid {
-            display: grid !important;
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 16px !important;
-            padding-top: 20px !important;
-        }
-        .blueprint-parallel-card {
-            padding: 16px !important;
-            min-height: 92px;
-            display: grid !important;
-            grid-template-columns: auto minmax(0, 1fr);
-            align-items: start !important;
-            gap: 12px !important;
-        }
-        .blueprint-parallel-text {
-            font-size: 0.875rem !important;
-            line-height: 1.75;
-        }
-        @media (max-width: 1024px) {
-            .blueprint-stage-grid {
-                grid-template-columns: 1fr !important;
+
+
+        /* =========================================================
+           Mobile UX Optimization (<= 767px)
+           ========================================================= */
+        .hidden { display: none; }
+        @media (min-width: 640px) { .sm\:inline { display: inline; } }
+
+        @media (max-width: 767px) {
+            html, body { width: 100%; overflow-x: hidden; }
+            body { font-size: 15px; }
+            .container { width: 100%; padding-left: 12px; padding-right: 12px; }
+
+            /* Header: title first, actions second */
+            header { position: static !important; }
+            header > .container > .flex {
+                min-height: 0 !important;
+                padding: 10px 0 8px !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 10px !important;
             }
-            .blueprint-stage-card {
-                min-height: 0;
+            header > .container > .flex > div:first-child { min-width: 0; }
+            header .tracking-wider {
+                font-size: 0.72rem !important;
+                line-height: 1.35 !important;
+                letter-spacing: 0.02em !important;
+                flex-wrap: wrap;
             }
-        }
-        @media (max-width: 768px) {
-            .blueprint-panel {
-                padding: 20px !important;
+            header h1 {
+                font-size: 1.12rem !important;
+                line-height: 1.35 !important;
+                margin-top: 4px !important;
             }
-            .blueprint-header {
-                grid-template-columns: 1fr;
-                gap: 14px !important;
+            header > .container > .flex > .flex.items-center.gap-2 {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px !important;
+                width: 100%;
             }
-            .blueprint-summary {
-                justify-self: stretch;
-                width: auto;
-                max-width: none;
-                text-align: left;
+            header > .container > .flex > .flex.items-center.gap-2 > button,
+            header > .container > .flex > .flex.items-center.gap-2 > .tooltip-container,
+            header > .container > .flex > .flex.items-center.gap-2 > .tooltip-container > button {
+                width: 100%;
+                min-width: 0;
             }
-            .blueprint-parallel-grid {
-                grid-template-columns: 1fr !important;
+            header .btn {
+                min-height: 42px;
+                padding: 7px 6px;
+                font-size: 0.78rem;
+                white-space: normal;
+                line-height: 1.2;
+                gap: 4px;
             }
-        }
-    
-        .onboarding-summary-line { white-space: nowrap; }
-        @media (max-width: 960px) {
-            .onboarding-summary-line { white-space: normal; }
+            header .btn svg { width: 16px; height: 16px; }
+            header .tooltip-box { display: none !important; }
+
+            /* Tabs: horizontal swipe, compact and touch friendly */
+            header > div:last-child .container { padding-left: 0; padding-right: 0; }
+            header > div:last-child .flex {
+                padding: 0 8px;
+                gap: 0;
+                scroll-snap-type: x proximity;
+                -webkit-overflow-scrolling: touch;
+            }
+            .nav-tab-btn {
+                flex: 0 0 auto;
+                padding: 10px 12px;
+                font-size: 0.88rem;
+                min-height: 44px;
+                scroll-snap-align: start;
+            }
+
+            main.container {
+                padding-top: 12px !important;
+                padding-bottom: 28px !important;
+            }
+
+            /* Typography and cards */
+            .text-3xl { font-size: 1.75rem; }
+            .text-2xl { font-size: 1.55rem; }
+            .text-xl { font-size: 1.35rem; }
+            .text-lg { font-size: 1.18rem; }
+            .text-base { font-size: 1.05rem; }
+            .text-sm { font-size: 0.98rem; }
+            .text-xs { font-size: 0.88rem; }
+            .text-2xs { font-size: 0.78rem; }
+            .card { padding: 14px; border-radius: 9px; }
+
+            /* Executive banner */
+            #tab-diagnostic > div:first-child {
+                padding: 16px !important;
+                margin-bottom: 14px !important;
+            }
+            #tab-diagnostic > div:first-child h2 {
+                font-size: 1.45rem !important;
+                line-height: 1.35 !important;
+            }
+            #tab-diagnostic > div:first-child > .flex,
+            #tab-diagnostic > div:first-child > div:last-child {
+                width: 100%;
+            }
+            #tab-diagnostic > div:first-child > div:last-child {
+                justify-content: space-between !important;
+                padding: 10px 12px !important;
+            }
+
+            /* Step 1/2 and option cards */
+            #tab-diagnostic .grid.grid-cols-1.md\:grid-cols-2 { gap: 12px !important; margin-bottom: 14px !important; }
+            .select-card { padding: 12px; }
+            #opt-ind-manufacturing, #opt-ind-service { min-height: 92px !important; }
+
+            /* Step 3 controls */
+            #pain-list-container { gap: 10px !important; }
+            .pain-category-card { margin-bottom: 0; }
+            .pain-category-header { padding: 9px 11px; }
+            .pain-item-row { padding: 10px 11px; gap: 9px; }
+            .pain-item-title { font-size: 0.94rem; }
+            .pain-item-desc { font-size: 0.8rem; }
+
+            /* Recommendation and matrix tables: swipe cards-like table */
+            .mckinsey-table-container {
+                margin-left: -2px;
+                margin-right: -2px;
+                border-radius: 8px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                box-shadow: inset -18px 0 18px -20px rgba(15, 23, 42, .35);
+            }
+            .mckinsey-table { min-width: 900px; }
+            .mckinsey-table th, .mckinsey-table td {
+                padding: 10px 11px;
+                font-size: 0.84rem;
+            }
+            .mobile-scroll-hint {
+                display: flex !important;
+                padding: 5px 8px;
+                background: var(--brand-yellow-light);
+                border-radius: 6px;
+                width: fit-content;
+            }
+
+            /* Filters: full width on mobile */
+            #filter-priority,
+            #matrix-func-category,
+            #matrix-search {
+                width: 100% !important;
+                min-width: 0 !important;
+                min-height: 42px;
+                font-size: 0.88rem !important;
+            }
+            #tab-matrix .flex.flex-wrap.items-center.gap-2,
+            #tab-matrix .flex.flex-wrap.items-center.gap-2 > div {
+                width: 100%;
+            }
+
+            /* ROI: stack controls/output, larger sliders and compact metrics */
+            .roi-layout-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+            #tab-roi .card.card-navy-top { padding: 14px; }
+            #tab-roi .flex.flex-wrap.items-center.justify-between.gap-2 {
+                align-items: stretch !important;
+            }
+            #tab-roi .flex.flex-wrap.items-center.justify-between.gap-2 > div { width: 100%; }
+            #tab-roi .flex.flex-wrap.items-center.justify-between.gap-2 > button {
+                width: 100%;
+                white-space: normal;
+            }
+            input[type="range"] { height: 10px; min-height: 36px; }
+            #tab-roi .grid.grid-cols-3 { gap: 4px !important; }
+            #tab-roi .grid.grid-cols-3 > div { min-width: 0; }
+            #tab-roi .grid.grid-cols-3 .text-sm,
+            #tab-roi .grid.grid-cols-3 .text-base { font-size: 0.86rem !important; word-break: break-word; }
+
+            /* Roadmap and risks */
+            .roadmap-grid { grid-template-columns: 1fr !important; gap: 10px; }
+            .roadmap-step-7 { grid-column: auto !important; }
+            .roadmap-card { padding: 13px; }
+            .step-title-single-line {
+                font-size: 1rem;
+                white-space: normal;
+                overflow: visible;
+                text-overflow: clip;
+            }
+            section.space-y-6 { margin-top: 22px !important; }
+
+            /* Modals */
+            .modal-overlay { padding: 10px; align-items: flex-start; overflow-y: auto; }
+            .modal-box {
+                padding: 16px;
+                margin: 12px 0;
+                max-height: calc(100vh - 24px) !important;
+                overflow-y: auto;
+            }
+            .modal-box > .flex.items-center.justify-between { align-items: flex-start !important; gap: 10px; }
+            .modal-box h3 { font-size: 1.05rem !important; }
+
+            /* Footer */
+            footer { padding: 18px 0 !important; }
+            footer .container { font-size: 0.76rem; }
         }
     </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -666,7 +801,7 @@
                     <div class="tooltip-container">
                         <button class="btn btn-orange" onclick="safePrintReport()">
                             <svg class="icon" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
-                            <span>匯出報告</span>
+                            <span>匯出 PDF 報告</span>
                         </button>
                         <div class="tooltip-box">
                             📄 <strong>正式 PDF 報告：</strong>產生完整靜態書面診斷報告，適合呈報主管或列印紙本存檔。
@@ -684,12 +819,12 @@
                         🎯 開始評估診斷
                     </button>
                     <button class="nav-tab-btn" id="tab-btn-roi" onclick="switchTab('roi')">
-                        🧮 ROI 效益試算
+                        🧮 ROI 效益試算模型
                     </button>
                     <button class="nav-tab-btn" id="tab-btn-matrix" onclick="switchTab('matrix')">
-                        📋 工具廠商資料庫
+                        📋 完整工具廠商矩陣資料庫
                     </button>
-                    <button class="nav-tab-btn" id="tab-btn-cases" onclick="switchTab('cases')">
+                    <button class="nav-tab-btn" id="tab-btn-cases" onclick="switchTab('cases')" style="display: none;">
                         🏆 標竿實踐案例
                     </button>
                 </div>
@@ -704,25 +839,28 @@
         <div id="tab-diagnostic" class="tab-content">
             
             <!-- Executive Banner (Midnight Navy #00004D + Orange #F75000 Accent + MingTi Title) -->
-            <div style="background: #00004D; color: white; padding: 22px 24px; border-radius: 10px; border-left: 6px solid #F75000; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 20px;" class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div style="background: #00004D; color: white; padding: 22px 24px; border-radius: 10px; border-left: 6px solid #F75000; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 20px; box-shadow: 0 4px 14px rgba(0,0,77,0.25);" class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div>
                     <span class="tag-pill bg-orange text-white" style="margin-bottom: 8px;">
                         <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
                         三維評估原則：價值 → 契合 → 風險
                     </span>
-                    <h2 class="text-xl md:text-3xl font-black text-white font-mingti" style="margin-top: 6px;">3 步完成企業 AI 財務診斷，第 4 步查看推薦結果</h2>
+                    <h2 class="text-xl md:text-3xl font-black text-white tracking-tight font-mingti" style="margin-top: 6px; text-shadow: 0 2px 4px rgba(0,0,0,0.25);">4 步快速完成企業 AI 財務工具應用診斷</h2>
+                    <p class="text-xs text-slate-200" style="margin-top: 6px; max-width: 860px; line-height: 1.6;">
+                        依據所屬產業、當前財會成熟度（4 大管理模式）及實際營運痛點，動態計算最適工具組合、市場行情與減工效益。
+                    </p>
                 </div>
                 <div class="flex items-center gap-3 shrink-0" style="background: rgba(255,255,255,0.12); padding: 12px 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25);">
                     <div style="text-align: right;">
-                        <div class="text-2xs text-slate-300 font-medium" id="stat-match-title">診斷匹配狀態</div>
-                        <div class="text-lg md:text-xl font-black text-yellow flex items-center justify-end gap-1.5" id="stat-match-count" style="margin-top: 2px;">
-                            <span>完成診斷後顯示推薦結果</span>
+                        <div class="text-2xs text-slate-300 font-medium">當前匹配推薦工具</div>
+                        <div class="text-2xl md:text-3xl font-black text-yellow flex items-center justify-end gap-1.5" id="stat-match-count">
+                            <span>0 款</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- STEP 1 & STEP 2 (Side by Side 50% / 50% Grid with Conversational Question Cards) -->
+            <!-- STEP 1 & STEP 2 (Side by Side 50% / 50% Grid exactly matching the mockup image) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5" style="margin-bottom: 24px;">
                 
                 <!-- Left: Step 1 (選擇所屬產業別) -->
@@ -740,40 +878,33 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="select-card selected" id="opt-ind-manufacturing" onclick="setIndustry('manufacturing')" style="min-height: 120px; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div class="select-card selected" id="opt-ind-manufacturing" onclick="setIndustry('manufacturing')" style="min-height: 110px; display: flex; flex-direction: column; justify-content: space-between;">
                                 <div>
-                                    <div class="flex items-center justify-between">
-                                        <div class="flex items-center gap-2">
-                                            <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M22 22H2V10l7 3V9l7 3V4l6 3v15zM4 19h4v-2H4v2zm0-4h4v-2H4v2zm6 4h4v-2h-4v2zm0-4h4v-2h-4v2zm6 4h4v-2h-4v2zm0-4h4v-2h-4v2zm0-4h4v-2h-4v2z"/></svg>
-                                            <span class="text-base font-bold text-slate-900">製造業</span>
-                                        </div>
+                                    <div class="flex items-center gap-2">
+                                        <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M22 22H2V10l7 3V9l7 3V4l6 3v15zM4 19h4v-2H4v2zm0-4h4v-2H4v2zm6 4h4v-2h-4v2zm0-4h4v-2h-4v2zm6 4h4v-2h-4v2zm0-4h4v-2h-4v2zm0-4h4v-2h-4v2z"/></svg>
+                                        <div class="text-base font-bold text-slate-900">製造業</div>
                                     </div>
                                     <div class="text-xs text-slate-600" style="margin-top: 6px; line-height: 1.5;">
                                         重視進銷存、供應鏈風險、物料需求預測、安全庫存
                                     </div>
                                 </div>
-                                <div class="mt-2 text-2xs text-navy font-semibold">特徵：單據繁雜、供應鏈週期長</div>
                             </div>
-
-                            <div class="select-card" id="opt-ind-service" onclick="setIndustry('service')" style="min-height: 120px; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div class="select-card" id="opt-ind-service" onclick="setIndustry('service')" style="min-height: 110px; display: flex; flex-direction: column; justify-content: space-between;">
                                 <div>
-                                    <div class="flex items-center justify-between">
-                                        <div class="flex items-center gap-2">
-                                            <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg>
-                                            <span class="text-base font-bold text-slate-900">服務業 / 餐飲零售</span>
-                                        </div>
+                                    <div class="flex items-center gap-2">
+                                        <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg>
+                                        <div class="text-base font-bold text-slate-900">服務業 / 餐飲零售</div>
                                     </div>
                                     <div class="text-xs text-slate-600" style="margin-top: 6px; line-height: 1.5;">
                                         重視多據點損益、POS與外送平台串接、專案客戶獲利分析
                                     </div>
                                 </div>
-                                <div class="mt-2 text-2xs text-navy font-semibold">特徵：金流多通路、報銷高頻</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right: Step 2 (選擇最符合公司現況之「財會管理模式」 - 問句化引導) -->
+                <!-- Right: Step 2 (選擇最符合公司現況之「財會管理模式」) -->
                 <div class="card card-navy-top flex flex-col justify-between" style="background: #ffffff;">
                     <div>
                         <div class="flex items-center justify-between" style="margin-bottom: 14px;">
@@ -781,55 +912,43 @@
                                 <span class="tag-pill bg-navy text-white">步驟 2</span>
                                 <h3 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
                                     <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
-                                    選擇目前最符合的財會運作現況
+                                    選擇最符合公司現況之「財會管理模式」
                                 </h3>
                             </div>
                             <span class="text-xs text-slate-400 font-medium">Step 2 of 4</span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <!-- Option 1: 委外問句 -->
-                            <div class="select-card flex flex-col justify-between" id="opt-model-outsourced" onclick="setModel('outsourced')" style="min-height: 100px;">
-                                <div>
-                                    <div class="text-xs font-bold text-slate-900 leading-snug">公司帳務主要交給外部記帳士嗎？</div>
-                                    <div class="text-2xs text-slate-500 mt-1">內部無專職財務，僅整理紙本發票收據</div>
+                            <div class="select-card" id="opt-model-outsourced" onclick="setModel('outsourced')" style="min-height: 80px;">
+                                <div class="flex items-center gap-1.5">
+                                    <svg class="icon icon-sm text-slate-600" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+                                    <span class="text-xs font-bold text-slate-900">模式一：委外記帳型</span>
                                 </div>
-                                <div class="mt-2 pt-1 border-t border-slate-100 flex justify-between items-center">
-                                    <span class="tag-pill bg-slate-100 text-slate-600" style="font-size:0.68rem;">模式一：委外記帳型</span>
-                                </div>
+                                <div class="text-2xs text-slate-500 mt-1">無專職財務，帳務報稅全委託記帳士</div>
                             </div>
 
-                            <!-- Option 2: Excel 問句 -->
-                            <div class="select-card selected flex flex-col justify-between" id="opt-model-excel" onclick="setModel('excel')" style="min-height: 100px;">
-                                <div>
-                                    <div class="text-xs font-bold text-slate-900 leading-snug">主要用 Excel / 試算表管理收支嗎？</div>
-                                    <div class="text-2xs text-slate-500 mt-1">大量人工手動鍵入與核銷，報表耗時易出錯</div>
+                            <div class="select-card selected" id="opt-model-excel" onclick="setModel('excel')" style="min-height: 80px;">
+                                <div class="flex items-center gap-1.5">
+                                    <svg class="icon icon-sm text-orange" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H6v-2h6v2zm4-4H6v-2h10v2zm0-4H6V7h10v2z"/></svg>
+                                    <span class="text-xs font-bold text-slate-900">模式二：自主管理型 (Excel)</span>
                                 </div>
-                                <div class="mt-2 pt-1 border-t border-slate-100 flex justify-between items-center">
-                                    <span class="tag-pill bg-orange-light text-orange font-bold" style="font-size:0.68rem;">模式二：自主管理型 (Excel)</span>
-                                </div>
+                                <div class="text-2xs text-slate-500 mt-1">以 Excel 管理收支，人工登打核銷耗時</div>
                             </div>
 
-                            <!-- Option 3: 單元軟體問句 -->
-                            <div class="select-card flex flex-col justify-between" id="opt-model-software" onclick="setModel('software')" style="min-height: 100px;">
-                                <div>
-                                    <div class="text-xs font-bold text-slate-900 leading-snug">已有會計軟體，但資料仍需人工整理？</div>
-                                    <div class="text-2xs text-slate-500 mt-1">使用進銷存或總帳軟體，但前端單據需人工鍵入</div>
+                            <div class="select-card" id="opt-model-software" onclick="setModel('software')" style="min-height: 80px;">
+                                <div class="flex items-center gap-1.5">
+                                    <svg class="icon icon-sm text-navy" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+                                    <span class="text-xs font-bold text-slate-900">模式三：財會系統型 (軟體)</span>
                                 </div>
-                                <div class="mt-2 pt-1 border-t border-slate-100 flex justify-between items-center">
-                                    <span class="tag-pill bg-slate-100 text-slate-700" style="font-size:0.68rem;">模式三：財會系統型 (軟體)</span>
-                                </div>
+                                <div class="text-2xs text-slate-500 mt-1">已用單元財會軟體，報表仍需人工加工</div>
                             </div>
 
-                            <!-- Option 4: ERP/多通路問句 -->
-                            <div class="select-card flex flex-col justify-between" id="opt-model-integrated" onclick="setModel('integrated')" style="min-height: 100px;">
-                                <div>
-                                    <div class="text-xs font-bold text-slate-900 leading-snug">已有 ERP/POS，但跨系統資料難整合？</div>
-                                    <div class="text-2xs text-slate-500 mt-1">跨門市或跨平台數據分散，需進階預測與決策支援</div>
+                            <div class="select-card" id="opt-model-integrated" onclick="setModel('integrated')" style="min-height: 80px;">
+                                <div class="flex items-center gap-1.5">
+                                    <svg class="icon icon-sm text-navy" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                                    <span class="text-xs font-bold text-slate-900">模式四：整合管理型 (ERP)</span>
                                 </div>
-                                <div class="mt-2 pt-1 border-t border-slate-100 flex justify-between items-center">
-                                    <span class="tag-pill bg-slate-100 text-slate-700" style="font-size:0.68rem;">模式四：ERP/多通路整合型</span>
-                                </div>
+                                <div class="text-2xs text-slate-500 mt-1">已整合 ERP/POS，需進階預測與決策支援</div>
                             </div>
                         </div>
                     </div>
@@ -854,15 +973,15 @@
                     </div>
                 </div>
 
-                <!-- Special Alert for Model 1 (Prominently styled advising caution on advanced AI) -->
-                <div id="alert-outsourced" style="display: none; background: #fffbeb; border: 1.5px solid #fef3c7; border-left: 6px solid #d97706; padding: 14px 18px; border-radius: 8px; margin-bottom: 16px;">
-                    <div class="text-sm font-bold text-amber-900 flex items-center gap-2">
-                        <span class="tag-pill bg-amber-500 text-white" style="font-size:0.75rem;">⚠️ 顧問重要提醒</span>
-                        <span>目前暫不建議直接導入高階 AI 財務預測工具</span>
+                <!-- Special Alert for Model 1 -->
+                <div id="alert-outsourced" style="display: none; background: var(--brand-yellow-light); border-left: 5px solid var(--brand-yellow); padding: 12px; border-radius: 8px; margin-bottom: 14px;">
+                    <div class="text-sm font-bold text-red flex items-center gap-1.5">
+                        <svg class="icon text-red" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                        委外記帳型重要戰略提醒
                     </div>
-                    <div class="text-xs text-slate-700 mt-2 leading-relaxed">
-                        • <strong>原因分析：</strong>您目前帳務主要委外或缺乏結構化數位資料庫，底層資料尚未標準化，直接導入高階 AI 分析易產生偏差且效益有限。<br>
-                        • <strong>建議優先路徑：</strong>① 第一步：導入 Excel 記帳模組或輕量雲端記帳軟體 ➔ ② 第二步：導入 AI OCR 加速發票辨識 ➔ ③ 累積 3～6 個月結構化資料後，再行評估預測模型。
+                    <div class="text-xs text-slate-700" style="margin-top: 4px; line-height: 1.5;">
+                        此類型企業因缺乏結構化數位資料，<strong>無法直接導入高階 AI 資料分析或預測</strong>。
+                        建議順序：<strong>① 第一優先：建立數位化基礎</strong>（導入 Excel 或輕量雲端財會系統）；<strong>② 第二優先：導入 AI OCR</strong> 加速發票辨識。
                     </div>
                 </div>
 
@@ -872,23 +991,21 @@
                 </div>
             </div>
 
-            <!-- STEP 4: DYNAMIC MATCHING RECOMMENDATION (Strategy Advice FIRST, Tools SECOND) -->
+            <!-- STEP 4: DYNAMIC MATCHING RECOMMENDATION MATRIX -->
             <div class="card" style="margin-bottom: 28px;">
-                
-                <!-- Section Header -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-bottom: 1.5px solid var(--slate-200); padding-bottom: 14px; margin-bottom: 16px;">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-bottom: 1.5px solid var(--slate-200); padding-bottom: 14px; margin-bottom: 14px;">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="tag-pill bg-navy text-white">步驟 4</span>
                             <h3 class="text-base md:text-lg font-bold text-slate-900">推薦適合的工具與方案</h3>
                         </div>
-                        <p class="text-xs text-slate-500" style="margin-top: 2px;">系統依據您的產業別、管理成熟度與痛點，自動生成階段性導入策略與適用工具清單。</p>
+                        <p class="text-xs text-slate-500" style="margin-top: 2px;">依據所選產業、成熟度及痛點自動篩選，含價格行情與預期效益指標。</p>
                         <div class="mobile-scroll-hint">
                             <span>👉 左右滑動查看完整報價與效益</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 text-xs">
-                        <span class="text-slate-600 font-medium">篩選工具:</span>
+                        <span class="text-slate-600 font-medium">篩選維度:</span>
                         <select id="filter-priority" onchange="renderMatchedTools()" style="padding: 6px 10px; border: 1px solid var(--slate-300); border-radius: 6px; font-size: 0.9rem; background: var(--slate-50); font-weight: 500;">
                             <option value="all">所有推薦等級 (★~★★★)</option>
                             <option value="3">僅顯示最優先推薦 (★★★)</option>
@@ -897,43 +1014,24 @@
                     </div>
                 </div>
 
-                <!-- 1. 專家診斷建議卡 (Actionable Priority Strategy Block) -->
-                <div id="diagnosis-strategy-block" style="background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%); border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 20px;">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="tag-pill bg-navy text-white" style="font-size:0.75rem;">📋 您的 AI 財務導入診斷建議</span>
-                        <span class="text-xs font-bold text-slate-700">（依據勾選痛點與成熟度分析）</span>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="strategy-cards-container">
-                        <!-- Dynamic Strategy Cards via JS -->
-                    </div>
-                </div>
-
-                <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 flex items-center gap-2 mb-4" style="font-size: 0.85rem; color: #92400e;">
-                    <span><strong>資安提醒：</strong>評估與導入 AI 工具時，<strong>嚴禁將非公開機敏資料（如未去識別化之薪資、客戶個資）輸入公開 AI 模型</strong>，建議優先採用企業地端或私有雲方案。</span>
-                </div>
-
-                <!-- 2. 可參考工具清單 (Tools Table) -->
-                <div class="mb-2">
-                    <div class="text-xs font-bold text-slate-700 mb-2">可參考之符合工具方案：</div>
-                    <div class="mckinsey-table-container">
-                        <table class="mckinsey-table">
-                            <thead>
-                                <tr>
-                                    <th style="width: 80px; text-align: center;">優先度</th>
-                                    <th style="width: 130px;">功能領域</th>
-                                    <th style="width: 150px;">廠商 / 工具名稱</th>
-                                    <th>核心功能與適用情境</th>
-                                    <th style="width: 170px;">行情價格</th>
-                                    <th>預期量化效益 (ROI)</th>
-                                    <th style="width: 120px; text-align: center;">導入類型</th>
-                                </tr>
-                            </thead>
-                            <tbody id="matched-table-body">
-                                <!-- Dynamic Table Rows -->
-                            </tbody>
-                        </table>
-                    </div>
+                <!-- Table Container -->
+                <div class="mckinsey-table-container">
+                    <table class="mckinsey-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 80px; text-align: center;">優先度</th>
+                                <th style="width: 130px;">功能領域</th>
+                                <th style="width: 150px;">廠商 / 工具名稱</th>
+                                <th>核心功能與適用情境</th>
+                                <th style="width: 170px;">價格行情 (新台幣)</th>
+                                <th>預期量化效益 (ROI)</th>
+                                <th style="width: 120px; text-align: center;">導入類型</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matched-table-body">
+                            <!-- Dynamic Table Rows -->
+                        </tbody>
+                    </table>
                 </div>
 
                 <!-- 3 Pillars Footer Summary -->
@@ -964,161 +1062,95 @@
 
         </div>
 
-        <!-- ================= TAB 2: ROI CALCULATOR (RIGOROUS PRODUCTIVITY VALUATION) ================= -->
-        <div id="tab-roi" class="tab-content" style="display: none;">
-            <div class="card card-navy-top">
-                <div class="flex flex-wrap items-center justify-between gap-2" style="margin-bottom: 20px;">
-                    <div>
-                        <span class="tag-pill bg-orange text-white">
-                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-                            Productivity & Valuation Modeling
-                        </span>
-                        <h2 class="text-xl md:text-2xl font-bold text-navy" style="margin-top: 4px;">AI 財務工具工時價值與回收期估算模型</h2>
-                        <p class="text-xs text-slate-600" style="margin-top: 4px;">
-                            依據財會人力編制、手動登打/對帳耗時，估算導入 AI 自動化後所能<strong>釋放的團隊年化人力價值</strong>與<strong>預估回收期</strong>。
-                        </p>
-                    </div>
-                    <button onclick="openRoiFormulaModal()" class="btn btn-ghost" style="color: var(--brand-navy); border-color: var(--brand-navy); background: var(--brand-navy-bg); font-size: 0.875rem;">
-                        <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
-                        <span>📐 查看模型推導公式與邏輯說明</span>
-                    </button>
+        <!-- ================= TAB 2: ENTERPRISE CASE STUDIES (DEDICATED FULL VIEW) ================= -->
+        <div id="tab-cases" class="tab-content" style="display: none !important;">
+            <div class="card card-navy-top" style="background: #ffffff;">
+                <div style="margin-bottom: 20px; border-bottom: 1.5px solid var(--slate-200); padding-bottom: 14px;">
+                    <span class="tag-pill bg-navy text-white">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3m6.82 6L12 12.72 5.18 9 12 5.28 18.82 9M17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72Z"/></svg>
+                        Enterprise Case Studies
+                    </span>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-900" style="margin-top: 6px;">4 大標竿企業 AI 財務工具導入效益實證</h2>
                 </div>
 
-                <div class="roi-layout-grid">
-                    <!-- Controls (Left 42%) -->
-                    <div class="flex flex-col gap-4" style="background: var(--slate-50); padding: 18px; border-radius: 8px; border: 1px solid var(--slate-200);">
-                        <div class="text-sm font-bold text-navy uppercase flex items-center justify-between" style="border-bottom: 1.5px solid var(--slate-200); padding-bottom: 8px;">
-                            <span class="flex items-center gap-1.5">
-                                <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
-                                營運參數調整
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Case 1: 沅宸國際 -->
+                    <div class="card" style="background: var(--slate-50); border: 1.5px solid var(--slate-200);">
+                        <div class="flex justify-between items-center" style="margin-bottom: 8px;">
+                            <span class="tag-pill bg-navy text-white">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                                資料擷取與處理
                             </span>
-                            <span class="text-2xs text-slate-500 font-normal">敏感度情境快速切換</span>
+                            <span class="text-xs font-bold text-slate-600">沅宸國際有限公司</span>
                         </div>
-
-                        <!-- 1. 編制人數 -->
-                        <div>
-                            <div class="flex justify-between text-xs font-semibold text-slate-700">
-                                <span>財會人員編制數量 (人)</span>
-                                <span class="text-navy font-bold text-sm" id="lbl-staff">2 人</span>
-                            </div>
-                            <input type="range" id="input-staff" min="1" max="20" value="2" step="1" oninput="calculateROI()" style="margin-top: 6px;">
+                        <h4 class="text-base font-bold text-slate-900">力新國際科技：企業單據辨識系統</h4>
+                        <div class="text-xs text-slate-700" style="margin-top: 8px; line-height: 1.6;">
+                            • <strong>企業痛點：</strong>一人身兼多職，每兩個月需登打數百張進銷項發票，每次耗費至少 5 小時。<br>
+                            • <strong>導入工具：</strong>辨識單據達 22 種（含 Type21-35 憑證），自動轉化為申報資料。
                         </div>
-
-                        <!-- 2. 平均月薪 -->
-                        <div>
-                            <div class="flex justify-between text-xs font-semibold text-slate-700">
-                                <span>財會人員平均月薪 (NT$)</span>
-                                <span class="text-navy font-bold text-sm" id="lbl-salary">NT$ 45,000</span>
-                            </div>
-                            <input type="range" id="input-salary" min="30000" max="120000" value="45000" step="5000" oninput="calculateROI()" style="margin-top: 6px;">
-                        </div>
-
-                        <!-- 3. 每月手動耗時 -->
-                        <div>
-                            <div class="flex justify-between text-xs font-semibold text-slate-700">
-                                <span>每人每月手動登打/對帳耗時 (小時)</span>
-                                <span class="text-orange font-bold text-sm" id="lbl-hours">25 小時</span>
-                            </div>
-                            <input type="range" id="input-hours" min="5" max="80" value="25" step="5" oninput="calculateROI()" style="margin-top: 6px;">
-                        </div>
-
-                        <!-- 4. 預估工時減省比例 (三段情境選鈕) -->
-                        <div>
-                            <div class="flex justify-between text-xs font-semibold text-slate-700 items-center">
-                                <span class="flex items-center gap-1">
-                                    <span>預估工時減省比例</span>
-                                    <span class="tooltip-container">
-                                        <svg class="icon icon-sm text-slate-400" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-                                        <div class="tooltip-box">
-                                            實際效益依流程標準化程度、單據品質、系統串接與人工覆核需求而異，建議 PoC 後以實測數據取代預設值。
-                                        </div>
-                                    </span>
-                                </span>
-                                <span class="text-emerald font-bold text-sm" id="lbl-efficiency">50% (一般)</span>
-                            </div>
-                            
-                            <!-- 三段情境快速按鈕 -->
-                            <div class="grid grid-cols-3 gap-1.5 mt-2">
-                                <button type="button" onclick="setScenario(30, '保守')" id="btn-scen-30" class="btn btn-ghost text-2xs p-1 text-slate-600 border border-slate-300">保守 (30%)</button>
-                                <button type="button" onclick="setScenario(50, '一般')" id="btn-scen-50" class="btn btn-ghost text-2xs p-1 text-navy border-2 border-navy font-bold bg-blue-50">一般 (50%)</button>
-                                <button type="button" onclick="setScenario(75, '高自動化')" id="btn-scen-75" class="btn btn-ghost text-2xs p-1 text-slate-600 border border-slate-300">高自動化 (75%)</button>
-                            </div>
-                            <input type="range" id="input-efficiency" min="20" max="90" value="50" step="5" oninput="manualEfficiencyChange()" style="margin-top: 8px;">
-                        </div>
-
-                        <!-- 5. 軟體年度預算 -->
-                        <div>
-                            <div class="flex justify-between text-xs font-semibold text-slate-700">
-                                <span>預計導入 AI 工具年費預算 (NT$/年)</span>
-                                <span class="text-red font-bold text-sm" id="lbl-cost">NT$ 50,000</span>
-                            </div>
-                            <input type="range" id="input-cost" min="10000" max="300000" value="50000" step="10000" oninput="calculateROI()" style="margin-top: 6px;">
+                        <div class="flex justify-between items-center" style="background: white; border: 1px solid var(--slate-200); padding: 12px 16px; border-radius: 8px; margin-top: 14px;">
+                            <span class="text-xs text-slate-500 font-medium">作業工時變化</span>
+                            <span class="text-base md:text-lg font-black text-red">5 小時 → 1 小時內 (縮減 80%)</span>
                         </div>
                     </div>
 
-                    <!-- Outputs (Right 58%) -->
-                    <div class="flex flex-col justify-between gap-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- 全團隊年化可釋放工時 -->
-                            <div style="background: linear-gradient(135deg, #000079 0%, #0A0A9C 100%); color: white; padding: 18px; border-radius: 10px;">
-                                <div class="text-xs text-slate-300 flex items-center gap-1.5">
-                                    <svg class="icon icon-sm text-yellow" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                                    全團隊年化可釋放工時
-                                </div>
-                                <div class="text-2xl md:text-3xl font-black text-yellow" id="out-saved-hours" style="margin-top: 4px;">300 小時</div>
-                                <div class="text-xs text-slate-300" style="margin-top: 4px;" id="out-fte">相當於釋放 0.16 個全職人力 (FTE) 價值</div>
-                            </div>
-
-                            <!-- 年化可釋放人力價值 -->
-                            <div style="background: linear-gradient(135deg, #F75000 0%, #DE4800 100%); color: white; padding: 18px; border-radius: 10px;">
-                                <div class="text-xs text-orange-light flex items-center gap-1.5">
-                                    <svg class="icon icon-sm text-white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.14h-1.99c-.12-.8-1.02-1.54-2.18-1.54-1.43 0-2.31.62-2.31 1.54 0 .76.54 1.34 2.5 1.82 2.76.69 4.35 1.74 4.35 3.99 0 1.94-1.46 3.01-3.27 3.39z"/></svg>
-                                    年化可釋放人力價值
-                                </div>
-                                <div class="text-2xl md:text-3xl font-black text-white" id="out-saving-money" style="margin-top: 4px;">NT$ 84,375</div>
-                                <div class="text-xs text-orange-light" style="margin-top: 4px;" id="out-hourly-rate">人力時薪基準約 NT$ 281 / hr</div>
-                            </div>
+                    <!-- Case 2: 翔評互動 -->
+                    <div class="card" style="background: var(--slate-50); border: 1.5px solid var(--slate-200);">
+                        <div class="flex justify-between items-center" style="margin-bottom: 8px;">
+                            <span class="tag-pill bg-orange text-white">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+                                費用管理 / 企業卡
+                            </span>
+                            <span class="text-xs font-bold text-slate-600">翔評互動股份有限公司</span>
                         </div>
-
-                        <!-- 工時價值 ROI 與回收期 -->
-                        <div style="background: var(--slate-50); padding: 18px; border-radius: 10px; border: 1px solid var(--slate-200);">
-                            <div class="flex justify-between items-center" style="margin-bottom: 10px;">
-                                <span class="text-sm font-bold text-navy uppercase flex items-center gap-1.5">
-                                    <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
-                                    工時價值 ROI（估算）與回收期
-                                </span>
-                                <span class="tag-pill bg-emerald-50 text-emerald" style="border: 1px solid #a7f3d0; font-size: 0.95rem;" id="out-roi-pill">工時價值 ROI（估算）：69%</span>
-                            </div>
-                            <div class="grid grid-cols-3 gap-2 text-center" style="border-top: 1.5px solid var(--slate-200); padding-top: 12px;">
-                                <div>
-                                    <div class="text-xs text-slate-500">年度 AI 成本</div>
-                                    <div class="text-sm md:text-base font-bold text-slate-800" id="out-cost-summary" style="margin-top: 2px;">NT$ 50,000</div>
-                                </div>
-                                <div>
-                                    <div class="text-xs text-slate-500">年化工時價值</div>
-                                    <div class="text-sm md:text-base font-bold text-emerald" id="out-saving-summary" style="margin-top: 2px;">+ NT$ 84,375</div>
-                                </div>
-                                <div>
-                                    <div class="text-xs text-slate-500">工時價值回收期</div>
-                                    <div class="text-sm md:text-base font-bold text-orange" id="out-payback" style="margin-top: 2px;">7.1 個月</div>
-                                </div>
-                            </div>
+                        <h4 class="text-base font-bold text-slate-900">擁樂數據：COMMEET 費用管理與企業卡</h4>
+                        <div class="text-xs text-slate-700" style="margin-top: 8px; line-height: 1.6;">
+                            • <strong>企業痛點：</strong>紙本報銷與個人信用卡代墊公私帳混淆，財務逐筆審核耗時達 5 天。<br>
+                            • <strong>導入工具：</strong>連動 Uber 行程自動生成報銷單，拍照 OCR 自動合規檢核防重複。
                         </div>
-
-                        <!-- 顧問註記 -->
-                        <div style="background: var(--brand-yellow-light); border-left: 5px solid var(--brand-yellow); padding: 12px; border-radius: 8px; font-size: 0.85rem; color: var(--slate-700); line-height: 1.55;">
-                            <strong>評估備註：</strong>本試算為人力工時價值估算，不等同實際現金節省；若導入後產生加班費下降、減少增聘、委外費降低等效果，才可另行估算實際財務效益。
+                        <div class="flex justify-between items-center" style="background: white; border: 1px solid var(--slate-200); padding: 12px 16px; border-radius: 8px; margin-top: 14px;">
+                            <span class="text-xs text-slate-500 font-medium">報銷週期變化</span>
+                            <span class="text-base md:text-lg font-black text-orange">5 個工作天 → 2 個工作天 (提升 60%)</span>
                         </div>
+                    </div>
 
-                        <div style="background: #ffffff; border: 1px solid var(--slate-200); padding: 14px; border-radius: 8px;">
-                            <div class="text-xs font-bold text-navy" style="margin-bottom: 8px;">潛在附加效益（不納入本工時公式）</div>
-                            <div class="grid grid-cols-2 gap-2 text-2xs text-slate-700">
-                                <div class="p-2 rounded bg-slate-50 border border-slate-200">錯帳率與異常交易降低</div>
-                                <div class="p-2 rounded bg-slate-50 border border-slate-200">催收週期縮短、逾期風險下降</div>
-                                <div class="p-2 rounded bg-slate-50 border border-slate-200">庫存與資金占用下降</div>
-                                <div class="p-2 rounded bg-slate-50 border border-slate-200">罰鍰、委外、加班或融資成本下降</div>
-                            </div>
-                            <p class="text-2xs text-slate-500" style="margin-top: 8px;">僅在企業能提供實際金額或前後比較資料時，才另行納入現金 ROI 評估。</p>
+                    <!-- Case 3: 脊骨力 -->
+                    <div class="card" style="background: var(--slate-50); border: 1.5px solid var(--slate-200);">
+                        <div class="flex justify-between items-center" style="margin-bottom: 8px;">
+                            <span class="tag-pill bg-navy text-white">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                                記帳 / 總帳 / 關帳
+                            </span>
+                            <span class="text-xs font-bold text-slate-600">脊骨力物理治療所</span>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900">財報雲：輕量雲端財會系統</h4>
+                        <div class="text-xs text-slate-700" style="margin-top: 8px; line-height: 1.6;">
+                            • <strong>企業痛點：</strong>以 Excel 人工記錄收支與手動算薪資，數字常對不上，耗時 4~5 天。<br>
+                            • <strong>導入工具：</strong>手機拍照記帳、固定資產自動攤提、薪資自動計算與報表產出。
+                        </div>
+                        <div class="flex justify-between items-center" style="background: white; border: 1px solid var(--slate-200); padding: 12px 16px; border-radius: 8px; margin-top: 14px;">
+                            <span class="text-xs text-slate-500 font-medium">薪資核算耗時</span>
+                            <span class="text-base md:text-lg font-black text-navy">4~5 天 → 幾分鐘內完成</span>
+                        </div>
+                    </div>
+
+                    <!-- Case 4: 黑沃餐飲 -->
+                    <div class="card" style="background: var(--slate-50); border: 1.5px solid var(--slate-200);">
+                        <div class="flex justify-between items-center" style="margin-bottom: 8px;">
+                            <span class="tag-pill bg-emerald-50 text-emerald" style="border: 1px solid #a7f3d0;">
+                                <svg class="icon icon-sm text-emerald" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                                財務預測與跨國分析
+                            </span>
+                            <span class="text-xs font-bold text-slate-600">黑沃餐飲股份有限公司</span>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900">行動貝果：Genie CFO 財務長模組</h4>
+                        <div class="text-xs text-slate-700" style="margin-top: 8px; line-height: 1.6;">
+                            • <strong>企業痛點：</strong>台灣與馬來西亞幣別/稅制不同，每季整合需 7 天，海外庫存偏高 30%。<br>
+                            • <strong>導入工具：</strong>AI 自動跨國資料清洗整合，AI 預測市場需求與庫存水位調整。
+                        </div>
+                        <div class="flex justify-between items-center" style="background: white; border: 1px solid var(--slate-200); padding: 12px 16px; border-radius: 8px; margin-top: 14px;">
+                            <span class="text-xs text-slate-500 font-medium">庫存與整合作業</span>
+                            <span class="text-base md:text-lg font-black text-emerald">整合 7 天→3 天 / 庫存降低 15%</span>
                         </div>
                     </div>
                 </div>
@@ -1132,7 +1164,7 @@
                     <div>
                         <h2 class="text-lg md:text-xl font-bold text-navy flex items-center gap-2">
                             <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v4h6V5H5zm8 0v4h6V5h-6zm-8 6v4h6v-4H5zm8 0v4h6v-4h-6zm-8 6v3h6v-3H5zm8 0v3h6v-3h-6z"/></svg>
-                            工具廠商資料庫
+                            完整工具廠商矩陣資料庫
                         </h2>
                         <p class="text-xs text-slate-500" style="margin-top: 2px;">收錄指引中涵蓋之傳統 ERP、輕量雲端財會、特定用途 AI 模組廠商報價與導入效益。</p>
                         <div class="mobile-scroll-hint">
@@ -1181,214 +1213,280 @@
             </div>
         </div>
 
-        <!-- ================= TAB 4: ENTERPRISE CASE STUDIES (STANDARDIZED LEVEL FORMAT) ================= -->
-        <div id="tab-cases" class="tab-content" style="display: none;">
-            <div class="card card-navy-top" style="background: #ffffff;">
-                <div style="margin-bottom: 20px; border-bottom: 1.5px solid var(--slate-200); padding-bottom: 14px;">
-                    <span class="tag-pill bg-navy text-white">
-                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3m6.82 6L12 12.72 5.18 9 12 5.28 18.82 9M17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72Z"/></svg>
-                        Enterprise Case Studies
-                    </span>
-                    <h2 class="text-xl md:text-2xl font-bold text-slate-900" style="margin-top: 6px;">4 大標竿實踐案例：AI 財務工具導入效益實證</h2>
+        <!-- ================= TAB 4: ROI CALCULATOR ================= -->
+        <div id="tab-roi" class="tab-content" style="display: none;">
+            <div class="card card-navy-top">
+                <div class="flex flex-wrap items-center justify-between gap-2" style="margin-bottom: 20px;">
+                    <div>
+                        <span class="tag-pill bg-orange text-white">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                            Quantitative Impact Modeling
+                        </span>
+                        <h2 class="text-xl md:text-2xl font-bold text-navy" style="margin-top: 4px;">AI 財務工具投資報酬率 (ROI) 與工時節省試算模型</h2>
+                        <p class="text-xs text-slate-600" style="margin-top: 4px;">
+                            依據目前財會人力編制、每月發票登打/對帳與報表產出時數，動態模擬導入 AI OCR 與自動化後的年度量化效益。
+                        </p>
+                    </div>
+                    <button onclick="openRoiFormulaModal()" class="btn btn-ghost" style="color: var(--brand-navy); border-color: var(--brand-navy); background: var(--brand-navy-bg); font-size: 0.875rem;">
+                        <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                        <span>📐 查看模型推導公式與演算法</span>
+                    </button>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <!-- Case 1: 沅宸國際 -->
-                    <div class="card" style="background: var(--slate-50); border: 1.5px solid var(--slate-200);">
-                        <div class="flex justify-between items-center" style="margin-bottom: 8px;">
-                            <span class="tag-pill bg-navy text-white">
-                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-                                資料擷取與處理
-                            </span>
-                            <span class="text-xs font-bold text-slate-600">案例 01</span>
-                        </div>
-                        
-                        <div class="space-y-1.5 mt-2">
-                            <div class="text-xs"><strong class="text-slate-900">導入企業｜</strong><span class="font-bold text-navy">沅宸國際有限公司</span>（製造貿易／自主管理型）</div>
-                            <div class="text-xs"><strong class="text-slate-900">導入方案｜</strong><span>力新國際科技 － 企業單據辨識系統</span></div>
+                <div class="roi-layout-grid">
+                    <!-- Controls (5 cols) -->
+                    <div class="flex flex-col gap-4" style="background: var(--slate-50); padding: 18px; border-radius: 8px; border: 1px solid var(--slate-200);">
+                        <div class="text-sm font-bold text-navy uppercase flex items-center gap-1.5" style="border-bottom: 1.5px solid var(--slate-200); padding-bottom: 8px;">
+                            <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
+                            營運參數調整
                         </div>
 
-                        <div class="text-xs text-slate-700 bg-white p-3 rounded-lg border border-slate-200 mt-3" style="line-height: 1.6;">
-                            • <strong>企業痛點：</strong>一人身兼多職，每兩個月需手動登打數百張進銷項發票，每次耗費至少 5 小時。<br>
-                            • <strong>導入應用：</strong>辨識單據達 22 種（含 Type21-35 憑證），自動轉化為標準申報資料。
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700">
+                                <span class="flex items-center gap-1">
+                                    <svg class="icon icon-sm text-slate-500" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                                    財會人員編制數量 (人)
+                                </span>
+                                <span class="text-navy font-bold text-sm" id="lbl-staff">2 人</span>
+                            </div>
+                            <input type="range" id="input-staff" min="1" max="20" value="2" step="1" oninput="calculateROI()" style="margin-top: 6px;">
                         </div>
 
-                        <div class="flex justify-between items-center" style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 12px 16px; border-radius: 8px; margin-top: 14px;">
-                            <span class="text-xs text-emerald font-bold">實施成效｜單據辨識工時</span>
-                            <span class="text-base md:text-lg font-black text-emerald">5 小時 → 1 小時內 (縮減 80%)</span>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700">
+                                <span class="flex items-center gap-1">
+                                    <svg class="icon icon-sm text-slate-500" viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                                    財會人員平均月薪 (NT$)
+                                </span>
+                                <span class="text-navy font-bold text-sm" id="lbl-salary">NT$ 45,000</span>
+                            </div>
+                            <input type="range" id="input-salary" min="30000" max="120000" value="45000" step="5000" oninput="calculateROI()" style="margin-top: 6px;">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700">
+                                <span class="flex items-center gap-1">
+                                    <svg class="icon icon-sm text-slate-500" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                                    每人每月手動登打/對帳工時 (小時)
+                                </span>
+                                <span class="text-orange font-bold text-sm" id="lbl-hours">25 小時</span>
+                            </div>
+                            <input type="range" id="input-hours" min="5" max="80" value="25" step="5" oninput="calculateROI()" style="margin-top: 6px;">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700">
+                                <span class="flex items-center gap-1">
+                                    <svg class="icon icon-sm text-slate-500" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                                    預期 AI 效率提升幅度 (指引 70%~90%)
+                                </span>
+                                <span class="text-emerald font-bold text-sm" id="lbl-efficiency">75%</span>
+                            </div>
+                            <input type="range" id="input-efficiency" min="50" max="90" value="75" step="5" oninput="calculateROI()" style="margin-top: 6px;">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700">
+                                <span class="flex items-center gap-1">
+                                    <svg class="icon icon-sm text-slate-500" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                                    預計導入 AI 工具年費預算 (NT$/年)
+                                </span>
+                                <span class="text-red font-bold text-sm" id="lbl-cost">NT$ 50,000</span>
+                            </div>
+                            <input type="range" id="input-cost" min="10000" max="300000" value="50000" step="10000" oninput="calculateROI()" style="margin-top: 6px;">
                         </div>
                     </div>
 
-                    <!-- Case 2: 翔評互動 -->
-                    <div class="card" style="background: var(--slate-50); border: 1.5px solid var(--slate-200);">
-                        <div class="flex justify-between items-center" style="margin-bottom: 8px;">
-                            <span class="tag-pill bg-orange text-white">
-                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
-                                費用管理 / 企業卡
-                            </span>
-                            <span class="text-xs font-bold text-slate-600">案例 02</span>
-                        </div>
-                        
-                        <div class="space-y-1.5 mt-2">
-                            <div class="text-xs"><strong class="text-slate-900">導入企業｜</strong><span class="font-bold text-slate-900">翔評互動股份有限公司</span>（軟體服務／自主管理型）</div>
-                            <div class="text-xs"><strong class="text-slate-900">導入方案｜</strong><span>擁樂數據 － COMMEET 費用管理與企業卡</span></div>
-                        </div>
-
-                        <div class="text-xs text-slate-700 bg-white p-3 rounded-lg border border-slate-200 mt-3" style="line-height: 1.6;">
-                            • <strong>企業痛點：</strong>紙本報銷與個人信用卡代墊公私帳混淆，財務逐筆審核耗時達 5 個工作天。<br>
-                            • <strong>導入應用：</strong>連動 Uber 行程自動生成報銷單，拍照 OCR 自動合規檢核防重複。
-                        </div>
-
-                        <div class="flex justify-between items-center" style="background: #fff7ed; border: 1px solid #fed7aa; padding: 12px 16px; border-radius: 8px; margin-top: 14px;">
-                            <span class="text-xs text-orange font-bold">實施成效｜報銷入帳週期</span>
-                            <span class="text-base md:text-lg font-black text-orange">5 個工作天 → 2 天 (提升 60%)</span>
-                        </div>
-                    </div>
-
-                    <!-- Case 3: 脊骨力 -->
-                    <div class="card" style="background: var(--slate-50); border: 1.5px solid var(--slate-200);">
-                        <div class="flex justify-between items-center" style="margin-bottom: 8px;">
-                            <span class="tag-pill bg-navy text-white">
-                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-                                記帳 / 總帳 / 關帳
-                            </span>
-                            <span class="text-xs font-bold text-slate-600">案例 03</span>
-                        </div>
-                        
-                        <div class="space-y-1.5 mt-2">
-                            <div class="text-xs"><strong class="text-slate-900">導入企業｜</strong><span class="font-bold text-navy">脊骨力物理治療所</span>（醫療服務／委外記帳轉型）</div>
-                            <div class="text-xs"><strong class="text-slate-900">導入方案｜</strong><span>財報雲 － 輕量雲端財會系統</span></div>
+                    <!-- Outputs (7 cols) -->
+                    <div class="flex flex-col justify-between gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div style="background: linear-gradient(135deg, #000079 0%, #0A0A9C 100%); color: white; padding: 18px; border-radius: 10px;">
+                                <div class="text-xs text-slate-300 flex items-center gap-1.5">
+                                    <svg class="icon icon-sm text-yellow" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                                    團隊年度節省總工時
+                                </div>
+                                <div class="text-2xl md:text-3xl font-black text-yellow" id="out-saved-hours" style="margin-top: 4px;">450 小時</div>
+                                <div class="text-xs text-slate-300" style="margin-top: 4px;" id="out-fte">相當於釋放 0.2 個全職人力 (FTE)</div>
+                            </div>
+                            <div style="background: linear-gradient(135deg, #F75000 0%, #DE4800 100%); color: white; padding: 18px; border-radius: 10px;">
+                                <div class="text-xs text-orange-light flex items-center gap-1.5">
+                                    <svg class="icon icon-sm text-white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.14h-1.99c-.12-.8-1.02-1.54-2.18-1.54-1.43 0-2.31.62-2.31 1.54 0 .76.54 1.34 2.5 1.82 2.76.69 4.35 1.74 4.35 3.99 0 1.94-1.46 3.01-3.27 3.39z"/></svg>
+                                    工時折算年化財務效益
+                                </div>
+                                <div class="text-2xl md:text-3xl font-black text-white" id="out-saving-money" style="margin-top: 4px;">NT$ 126,563</div>
+                                <div class="text-xs text-orange-light" style="margin-top: 4px;" id="out-hourly-rate">工時價值基準約 NT$ 260 / hr</div>
+                            </div>
                         </div>
 
-                        <div class="text-xs text-slate-700 bg-white p-3 rounded-lg border border-slate-200 mt-3" style="line-height: 1.6;">
-                            • <strong>企業痛點：</strong>以 Excel 人工記錄收支與手動算薪資，數字常對不上，耗時 4~5 天。<br>
-                            • <strong>導入應用：</strong>手機拍照記帳、固定資產自動攤提、薪資自動計算與報表產出。
+                        <div style="background: var(--slate-50); padding: 18px; border-radius: 10px; border: 1px solid var(--slate-200);">
+                            <div class="flex justify-between items-center" style="margin-bottom: 10px;">
+                                <span class="text-sm font-bold text-navy uppercase flex items-center gap-1.5">
+                                    <svg class="icon text-navy" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                                    淨財務回報與投資報酬率 (Net ROI)
+                                </span>
+                                <span class="tag-pill bg-emerald-50 text-emerald" style="border: 1px solid #a7f3d0; font-size: 0.95rem;" id="out-roi-pill">ROI：153%</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 text-center" style="border-top: 1.5px solid var(--slate-200); padding-top: 12px;">
+                                <div>
+                                    <div class="text-xs text-slate-500">軟體年成本</div>
+                                    <div class="text-sm md:text-base font-bold text-slate-800" id="out-cost-summary" style="margin-top: 2px;">NT$ 50,000</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500">年節省價值</div>
+                                    <div class="text-sm md:text-base font-bold text-emerald" id="out-saving-summary" style="margin-top: 2px;">+ NT$ 126,563</div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-500">預估回本週期</div>
+                                    <div class="text-sm md:text-base font-bold text-orange" id="out-payback" style="margin-top: 2px;">4.7 個月</div>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="flex justify-between items-center" style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px 16px; border-radius: 8px; margin-top: 14px;">
-                            <span class="text-xs text-navy font-bold">實施成效｜薪資核算耗時</span>
-                            <span class="text-base md:text-lg font-black text-navy">4~5 天 → 幾分鐘內完成</span>
-                        </div>
-                    </div>
-
-                    <!-- Case 4: 黑沃餐飲 -->
-                    <div class="card" style="background: var(--slate-50); border: 1.5px solid var(--slate-200);">
-                        <div class="flex justify-between items-center" style="margin-bottom: 8px;">
-                            <span class="tag-pill bg-emerald-50 text-emerald" style="border: 1px solid #a7f3d0;">
-                                <svg class="icon icon-sm text-emerald" viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
-                                財務預測與跨國分析
-                            </span>
-                            <span class="text-xs font-bold text-slate-600">案例 04</span>
-                        </div>
-                        
-                        <div class="space-y-1.5 mt-2">
-                            <div class="text-xs"><strong class="text-slate-900">導入企業｜</strong><span class="font-bold text-slate-900">黑沃餐飲股份有限公司</span>（餐飲連鎖／ERP整合型）</div>
-                            <div class="text-xs"><strong class="text-slate-900">導入方案｜</strong><span>行動貝果 － Genie CFO 財務長模組</span></div>
-                        </div>
-
-                        <div class="text-xs text-slate-700 bg-white p-3 rounded-lg border border-slate-200 mt-3" style="line-height: 1.6;">
-                            • <strong>企業痛點：</strong>台灣與馬來西亞幣別/稅制不同，每季整合需 7 天，海外門市庫存偏高 30%。<br>
-                            • <strong>導入應用：</strong>AI 自動跨國資料清洗整合，AI 預測市場需求與動態補貨水位調整。
-                        </div>
-
-                        <div class="flex justify-between items-center" style="background: #ecfdf5; border: 1px solid #a7f3d0; padding: 12px 16px; border-radius: 8px; margin-top: 14px;">
-                            <span class="text-xs text-emerald font-bold">實施成效｜庫存與整合作業</span>
-                            <span class="text-base md:text-lg font-black text-emerald">整合 7天→3天 / 庫存降低 15%</span>
+                        <div style="background: var(--brand-yellow-light); border-left: 5px solid var(--brand-yellow); padding: 12px; border-radius: 8px; font-size: 0.9rem; color: var(--slate-700); line-height: 1.5;">
+                            <strong>效益備註：</strong>此模型僅計入直接人工作業工時節省，尚未計入因<strong>「錯帳率降低 80%」</strong>、<strong>「報銷審核縮短 5 倍」</strong>以及<strong>「現金流危機預警」</strong>所避免的潛在營運與稅務風險損失。
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ================= PERMANENT FOOTER BLUEPRINT (RESTRUCTURED 3-STAGE + PARALLEL GOVERNANCE) ================= -->
+        <!-- ================= PERMANENT FOOTER BLUEPRINT (7-STEP & 4 GOVERNANCE RISKS) ================= -->
         <section style="margin-top: 36px;" class="space-y-6">
             
-            <!-- Section 1: 3-Stage Implementation Blueprint -->
-            <div class="card card-navy-top blueprint-panel" style="background: #ffffff;">
-                <div class="blueprint-header" style="border-bottom: 1.5px solid var(--slate-200);">
+            <!-- Section 1: 7-Step Roadmap (Perfect 4+3 Grid with Step 7 Span-2 to eliminate empty hole) -->
+            <div class="card card-navy-top" style="background: #ffffff;">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2" style="border-bottom: 1.5px solid var(--slate-200); padding-bottom: 14px; margin-bottom: 18px;">
                     <div>
                         <span class="tag-pill bg-navy text-white">
                             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-8 14H7v-4h4m6 4h-4V7h4Z"/></svg>
                             落地導入標準作業
                         </span>
-                        <h3 class="text-lg md:text-xl font-bold text-slate-900" style="margin-top: 4px;">AI 財務工具導入藍圖與推進時程</h3>
+                        <h3 class="text-lg md:text-xl font-bold text-slate-900" style="margin-top: 4px;">AI 財務工具 7 大導入階段藍圖與推進時程</h3>
                     </div>
-                    <div class="blueprint-summary text-xs text-slate-600 font-bold bg-slate-100">
-                        核心導入期：約 3～6 個月 ｜ 效益追蹤期：上線後持續 3～6 個月
-                    </div>
+                    <span class="text-xs text-slate-500 font-medium">建議總歷程：3～6 個月全流程落地</span>
                 </div>
 
-                <!-- 3-Stage Flow Cards + 2 Parallel Tracks -->
-                <div class="blueprint-stage-grid">
-                    <!-- Phase 1: 評估與準備期 -->
-                    <div class="blueprint-stage-card rounded-lg bg-slate-50 border border-slate-200">
+                <!-- 7-Step Fully Filled Grid (Row 1: 4 cards | Row 2: 2 normal + 1 double-width card -> 100% full, No Empty Hole!) -->
+                <div class="roadmap-grid">
+                    <!-- Step 1 -->
+                    <div class="roadmap-card">
                         <div>
-                            <div class="blueprint-stage-heading">
-                                <span class="tag-pill bg-navy text-white">階段一：評估與準備</span>
-                                <span class="tag-pill bg-red-light text-red">3-6 週</span>
+                            <div class="flex justify-between items-center" style="margin-bottom: 10px;">
+                                <span class="tag-pill bg-navy text-white">步驟 01</span>
+                                <span class="tag-pill bg-red-light text-red">2-4 週</span>
                             </div>
-                            <div class="blueprint-stage-title font-bold text-slate-900">① 數據清理 ＆ ② 系統流程盤點</div>
-                            <div class="blueprint-stage-details text-slate-600">
-                                • 確認客戶/廠商主檔一致性，消除合併儲存格<br>
-                                • 盤點 ERP/POS/發票 API 串接規格與重組需求
+                            <div class="step-title-single-line" title="數位資料盤點與數據清理">數位資料盤點與清理</div>
+                            <div class="text-xs text-slate-600" style="margin-top: 8px; line-height: 1.55;">
+                                確認客戶/供應商主檔一致性，統一格式並消除合併儲存格，建立 AI 可讀底層。
                             </div>
                         </div>
-                        <div class="blueprint-stage-output text-navy font-bold border-t border-slate-200">
-                            產出：標準化數據集 ＆ 串接規格書
+                        <div class="text-xs text-slate-500 font-medium" style="margin-top: 12px; border-top: 1px solid var(--slate-200); padding-top: 8px;">
+                            關鍵產出：標準化數據集
                         </div>
                     </div>
 
-                    <!-- Phase 2: PoC 與試點期 -->
-                    <div class="blueprint-stage-card rounded-lg bg-slate-50 border border-slate-200">
+                    <!-- Step 2 -->
+                    <div class="roadmap-card">
                         <div>
-                            <div class="blueprint-stage-heading">
-                                <span class="tag-pill bg-navy text-white">階段二：PoC 試點驗證</span>
-                                <span class="tag-pill bg-red-light text-red">2-4 個月</span>
+                            <div class="flex justify-between items-center" style="margin-bottom: 10px;">
+                                <span class="tag-pill bg-navy text-white">步驟 02</span>
+                                <span class="tag-pill bg-red-light text-red">1-2 週</span>
                             </div>
-                            <div class="blueprint-stage-title font-bold text-slate-900">③ 概念驗證 ＆ ④ 試點導入 (Pilot)</div>
-                            <div class="blueprint-stage-details text-slate-600">
-                                • 先以單一高有感工具（如發票 OCR）小規模實測<br>
-                                • 指定單一部門/門市試跑，滾動優化作業習慣
+                            <div class="step-title-single-line" title="系統與流程盤點">系統與流程盤點</div>
+                            <div class="text-xs text-slate-600" style="margin-top: 8px; line-height: 1.55;">
+                                評估 ERP、POS、發票系統串接 API 與跨部門財會流程重組需求。
                             </div>
                         </div>
-                        <div class="blueprint-stage-output text-navy font-bold border-t border-slate-200">
-                            產出：PoC 驗證報告 ＆ 試點優化清單
+                        <div class="text-xs text-slate-500 font-medium" style="margin-top: 12px; border-top: 1px solid var(--slate-200); padding-top: 8px;">
+                            關鍵產出：系統串接規格書
                         </div>
                     </div>
 
-                    <!-- Phase 3: 正式運行與追蹤 -->
-                    <div class="blueprint-stage-card rounded-lg bg-slate-50 border border-slate-200">
+                    <!-- Step 3 -->
+                    <div class="roadmap-card">
                         <div>
-                            <div class="blueprint-stage-heading">
-                                <span class="tag-pill bg-navy text-white">階段三：正式運行與優化</span>
-                                <span class="tag-pill bg-red-light text-red">持續 3-6 月</span>
+                            <div class="flex justify-between items-center" style="margin-bottom: 10px;">
+                                <span class="tag-pill bg-navy text-white">步驟 03</span>
+                                <span class="tag-pill bg-red-light text-red">4-8 週</span>
                             </div>
-                            <div class="blueprint-stage-title font-bold text-slate-900">⑦ 成效追蹤與優化閉環</div>
-                            <div class="blueprint-stage-details text-slate-600">
-                                • 全面推動正式上線，取代傳統人工重複作業<br>
-                                • 每季檢討工時釋放與錯帳降幅，滾動擴充模組
+                            <div class="step-title-single-line" title="PoC 概念驗證">PoC 概念驗證</div>
+                            <div class="text-xs text-slate-600" style="margin-top: 8px; line-height: 1.55;">
+                                先以單一高有感工具（如發票 OCR）進行小規模測試，實測辨識率與工時節省。
                             </div>
                         </div>
-                        <div class="blueprint-stage-output text-navy font-bold border-t border-slate-200">
-                            產出：季度效益檢討報告 ＆ 擴充計畫
+                        <div class="text-xs text-slate-500 font-medium" style="margin-top: 12px; border-top: 1px solid var(--slate-200); padding-top: 8px;">
+                            關鍵產出：PoC 驗證報告
                         </div>
                     </div>
-                </div>
 
-                <!-- 2 Parallel Tracks (全程並行) -->
-                <div class="blueprint-parallel-grid border-t border-slate-200">
-                    <div class="blueprint-parallel-card rounded-lg bg-blue-50/70 border border-blue-200">
-                        <span class="tag-pill bg-navy text-white shrink-0 mt-0.5" style="font-size:0.7rem;">全程並行</span>
-                        <div class="blueprint-parallel-text text-slate-700">
-                            <strong>⑤ 資安法遵與 AI 治理：</strong>機敏薪資/成本欄位去識別化、付款前人員雙軌覆核、確保稅務合規。
+                    <!-- Step 4 -->
+                    <div class="roadmap-card">
+                        <div>
+                            <div class="flex justify-between items-center" style="margin-bottom: 10px;">
+                                <span class="tag-pill bg-navy text-white">步驟 04</span>
+                                <span class="tag-pill bg-red-light text-red">1-3 個月</span>
+                            </div>
+                            <div class="step-title-single-line" title="試點導入 (Pilot)">試點導入 (Pilot)</div>
+                            <div class="text-xs text-slate-600" style="margin-top: 8px; line-height: 1.55;">
+                                由單一部門或指定門市局部上線試跑，滾動調校作業習慣與系統相容性。
+                            </div>
+                        </div>
+                        <div class="text-xs text-slate-500 font-medium" style="margin-top: 12px; border-top: 1px solid var(--slate-200); padding-top: 8px;">
+                            關鍵產出：試點優化清單
                         </div>
                     </div>
-                    <div class="blueprint-parallel-card rounded-lg bg-orange-50/70 border border-orange-200">
-                        <span class="tag-pill bg-orange text-white shrink-0 mt-0.5" style="font-size:0.7rem;">全程並行</span>
-                        <div class="blueprint-parallel-text text-slate-700">
-                            <strong>⑥ 教育訓練與變革管理：</strong>制定標準作業 SOP、內部 FAQ 手冊，向財會同仁進行操作溝通培訓。
+
+                    <!-- Step 5 -->
+                    <div class="roadmap-card">
+                        <div>
+                            <div class="flex justify-between items-center" style="margin-bottom: 10px;">
+                                <span class="tag-pill bg-navy text-white">步驟 05</span>
+                                <span class="tag-pill bg-slate-200 text-slate-700">全程同步</span>
+                            </div>
+                            <div class="step-title-single-line" title="資安、法遵與 AI 治理">資安法遵與 AI 治理</div>
+                            <div class="text-xs text-slate-600" style="margin-top: 8px; line-height: 1.55;">
+                                機敏薪資/成本去識別化遮罩、付款前人工雙軌覆核、確保稅務合規。
+                            </div>
+                        </div>
+                        <div class="text-xs text-slate-500 font-medium" style="margin-top: 12px; border-top: 1px solid var(--slate-200); padding-top: 8px;">
+                            關鍵產出：AI 治理規範表
                         </div>
                     </div>
+
+                    <!-- Step 6 -->
+                    <div class="roadmap-card">
+                        <div>
+                            <div class="flex justify-between items-center" style="margin-bottom: 10px;">
+                                <span class="tag-pill bg-navy text-white">步驟 06</span>
+                                <span class="tag-pill bg-slate-200 text-slate-700">全程同步</span>
+                            </div>
+                            <div class="step-title-single-line" title="教育訓練與變革管理">教育訓練與變革管理</div>
+                            <div class="text-xs text-slate-600" style="margin-top: 8px; line-height: 1.55;">
+                                制定標準作業 SOP、內部 FAQ 手冊，向財會同仁進行變革溝通與教育訓練。
+                            </div>
+                        </div>
+                        <div class="text-xs text-slate-500 font-medium" style="margin-top: 12px; border-top: 1px solid var(--slate-200); padding-top: 8px;">
+                            關鍵產出：操作 SOP 手冊
+                        </div>
+                    </div>
+
+                    <!-- Step 7: Span 2 Columns to completely fill the row (No visual empty gap) -->
+                    <div class="roadmap-card roadmap-step-7" style=" background: linear-gradient(135deg, #F0F4FF 0%, #E8F0FE 100%); border-color: #bfdbfe;">
+                        <div>
+                            <div class="flex justify-between items-center" style="margin-bottom: 10px;">
+                                <span class="tag-pill bg-navy text-white">步驟 07</span>
+                                <span class="tag-pill bg-red-light text-red">導入後 3-6 月</span>
+                            </div>
+                            <div class="step-title-single-line text-navy font-black" title="成效追蹤與持續優化">成效追蹤與優化閉環</div>
+                            <div class="text-xs text-slate-700" style="margin-top: 8px; line-height: 1.55;">
+                                每季檢討工時節省、資金回收週期與錯帳降低指標，滾動式評估新增進階 AI 模組。
+                            </div>
+                        </div>
+                        <div class="text-xs text-navy font-bold" style="margin-top: 12px; border-top: 1px solid #bfdbfe; padding-top: 8px;">
+                            關鍵產出：季度檢討報告與下一階段擴充清單
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
@@ -1456,54 +1554,7 @@
                 </div>
             </div>
         </section>
-
-    <!-- First-Time Visitor Onboarding Modal (Soft Onboarding Sheet) -->
-    <div id="onboarding-modal" class="modal-overlay" style="display: none; z-index: 200;">
-        <div class="modal-box" style="max-width: 900px; padding: 26px; border-radius: 14px; border-top: 5px solid var(--brand-orange); box-shadow: 0 20px 40px rgba(0,0,77,0.22);">
-            
-            <!-- Header & Badge -->
-            <div class="flex items-center justify-between" style="border-bottom: 1px solid var(--slate-200); padding-bottom: 12px; margin-bottom: 16px;">
-                <div class="flex items-center gap-2">
-                    <span class="tag-pill bg-navy text-white" style="font-size:0.75rem;">AI 財務導入診斷</span>
-                    <span class="text-xs font-bold text-slate-500">使用前導引</span>
-                </div>
-                <button onclick="closeOnboardingModal()" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--slate-400); line-height:1;" title="關閉">✕</button>
-            </div>
-
-            <!-- Main Title & Value Proposition -->
-            <div style="margin-bottom: 14px;">
-                <div class="text-2xs font-bold text-orange uppercase tracking-wider">診斷核心原則</div>
-                <h3 class="text-lg md:text-xl font-bold text-slate-900 font-mingti" style="margin-top: 2px;">先找問題，再找工具</h3>
-                <p class="onboarding-summary-line text-sm text-slate-700" style="margin-top: 12px; padding: 12px 14px; line-height: 1.7; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px;">
-                <strong class="text-navy">不須上傳財報</strong><span class="text-slate-400">｜</span>約 <strong>3 分鐘</strong>完成，即可獲得導入方向、工具建議、ROI 試算與下一步行動建議。
-            </p>
-
-            <!-- Gentle Disclaimer Note -->
-            <div class="text-2xs text-slate-500 bg-slate-100/80 p-2.5 rounded border border-slate-200/60 leading-relaxed" style="margin-top: 12px;">
-                ※ 本工具僅依使用者填寫內容進行診斷與試算，結果為前期參考估算，實際效益仍依企業流程、資料品質與導入情況而異，不作為正式財務、稅務或會計判斷依據。
-            </div>
-
-            <!-- Actions & Do Not Show Again Checkbox -->
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 mt-4 border-t border-slate-200">
-                <label class="flex items-center gap-1.5 text-2xs text-slate-500 cursor-pointer select-none">
-                    <input type="checkbox" id="chk-dont-show-onboarding" style="width: 15px; height: 15px; margin-top: 0;">
-                    <span>下次不再顯示此說明</span>
-                </label>
-
-                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-                    <button type="button" class="btn btn-ghost text-xs text-slate-600 border border-slate-300" onclick="onboardingExploreTools()" style="padding: 7px 12px;">
-                        先瀏覽工具
-                    </button>
-                    <button type="button" class="btn btn-orange text-xs font-bold" onclick="onboardingStartDiagnostic()" style="padding: 7px 16px;">
-                        開始 3 分鐘診斷
-                    </button>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    </main>
+</main>
 
     <!-- Fallback Notice Modal -->
     <div id="download-help-modal" class="modal-overlay" style="display: none;">
@@ -1540,68 +1591,68 @@
                         <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
                         Methodology Whitepaper
                     </span>
-                    <h3 class="text-lg font-bold text-slate-900">AI 財務工具工時價值與回收期估算模型推導說明</h3>
+                    <h3 class="text-lg font-bold text-slate-900">ROI 效益試算模型推導公式與邏輯說明</h3>
                 </div>
                 <button onclick="closeRoiFormulaModal()" style="background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--slate-400);">✕</button>
             </div>
 
             <div class="space-y-4 text-xs text-slate-700" style="line-height: 1.65;">
-                <p>本試算模型採用企業生產力管理中之<strong>「可釋放人力工時價值估算」</strong>進行量化建模，評估導入 AI 自動化後所能釋放的內部產能價值與成本回收速度。</p>
+                <p>本試算模型採用企業顧問界標準之<strong>「工時節省價值估算」</strong>進行量化建模，評估導入 AI 自動化前後之淨財務回報與回本週期。</p>
 
-                <!-- 5 大輸入變數定義 -->
+                <!-- Parameter Definitions Table -->
                 <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; padding: 14px;">
                     <div class="text-xs font-bold text-navy uppercase" style="margin-bottom: 8px;">一、5 大輸入變數定義 (Input Variables)</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" style="font-size: 0.85rem;">
-                        <div class="p-2 bg-white rounded border"><strong>N (編制人數)</strong>：財會相關作業人員數量（人）</div>
+                        <div class="p-2 bg-white rounded border"><strong>N (編制人數)</strong>：財會相關人員數量（人）</div>
                         <div class="p-2 bg-white rounded border"><strong>S (平均月薪)</strong>：每位人員平均每月全薪（NT$）</div>
                         <div class="p-2 bg-white rounded border"><strong>H (手動工時)</strong>：每人每月登打/對帳耗時（小時/月）</div>
-                        <div class="p-2 bg-white rounded border"><strong>E (工時減省率)</strong>：AI 預期減省比例（保守 30% / 一般 50% / 高自動化 75%）</div>
-                        <div class="p-2 bg-white rounded border sm:col-span-2" style="white-space: nowrap; overflow-x: auto;"><strong>C (年度 AI 成本)</strong>：預計導入之 AI 工具年度總費用（NT$/年）</div>
+                        <div class="p-2 bg-white rounded border"><strong>E (效率提升)</strong>：預期 AI 減省工時比例（預設 75%）</div>
+                        <div class="p-2 bg-white rounded border sm:col-span-2" style="white-space: nowrap; overflow-x: auto;"><strong>C (軟體成本)</strong>：預計導入之 AI 工具年度總費用（NT$/年）</div>
                     </div>
                 </div>
 
-                <!-- 4 大核心計算推導公式 -->
-                <div class="text-xs font-bold text-navy uppercase" style="margin-top: 12px;">二、4 大核心推導公式 (Core Mathematical Formulation)</div>
+                <!-- 4 Core Formulas Cards -->
+                <div class="text-xs font-bold text-navy uppercase" style="margin-top: 12px;">二、4 大核心計算推導公式 (Core Mathematical Model)</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div style="background: white; border: 1.5px solid var(--slate-200); border-radius: 8px; padding: 12px; border-left: 4px solid var(--brand-navy);">
-                        <div class="font-bold text-navy text-xs">1. 人力時薪成本換算 (Hourly Rate, R)</div>
+                        <div class="font-bold text-navy text-xs">1. 工時價值換算 (Hourly Labor Value, R)</div>
                         <div style="font-family: monospace; font-size: 0.95rem; background: var(--slate-50); padding: 6px; border-radius: 4px; margin: 6px 0; font-weight: bold; color: var(--brand-navy);">
-                            R = S / 160 (元/小時)
+                            R = (S × 12) / 2,080 (元/小時)
                         </div>
-                        <div class="text-2xs text-slate-500">為便於企業快速試算，本模型暫以每月 160 小時作為簡化的人力成本換算假設基準；實際分析可依企業工時制度調整。</div>
+                        <div class="text-2xs text-slate-500">以每週 40 小時、全年 52 週，共約 2,080 小時換算，作為月薪制人員工時價值與 ROI 試算基準；非最低工資或加班費計算公式。</div>
                     </div>
 
                     <div style="background: white; border: 1.5px solid var(--slate-200); border-radius: 8px; padding: 12px; border-left: 4px solid var(--brand-orange);">
-                        <div class="font-bold text-orange text-xs">2. 全團隊年化可釋放工時 (Saved Hours, H_saved)</div>
+                        <div class="font-bold text-orange text-xs">2. 全團隊年節省總工時 (Saved Hours, H_saved)</div>
                         <div style="font-family: monospace; font-size: 0.95rem; background: var(--slate-50); padding: 6px; border-radius: 4px; margin: 6px 0; font-weight: bold; color: var(--brand-orange);">
                             H_saved = N × H × (E / 100) × 12
                         </div>
-                        <div class="text-2xs text-slate-500">換算全職人力當量 FTE = H_saved / 1,920；其中 1,920 小時為本模型採用之年工時假設（160 小時 × 12 個月）。</div>
+                        <div class="text-2xs text-slate-500">釋放全職人力 FTE = H_saved / 2,080（以每週 40 小時 × 52 週估算）。</div>
                     </div>
 
                     <div style="background: white; border: 1.5px solid var(--slate-200); border-radius: 8px; padding: 12px; border-left: 4px solid #047857;">
-                        <div class="font-bold text-emerald text-xs">3. 年化可釋放人力價值 (Released Value, V_saving)</div>
+                        <div class="font-bold text-emerald text-xs">3. 年化工時財務效益 (Annual Saving, V_saving)</div>
                         <div style="font-family: monospace; font-size: 0.95rem; background: var(--slate-50); padding: 6px; border-radius: 4px; margin: 6px 0; font-weight: bold; color: #047857;">
                             V_saving = H_saved × R (NT$/年)
                         </div>
-                        <div class="text-2xs text-slate-500">將可釋放之作業工時乘以人員時薪價值，評估所釋放出的管理產能量化價值。</div>
+                        <div class="text-2xs text-slate-500">將節省之作業工時乘以人員時薪價值。</div>
                     </div>
 
                     <div style="background: white; border: 1.5px solid var(--slate-200); border-radius: 8px; padding: 12px; border-left: 4px solid var(--brand-red);">
-                        <div class="font-bold text-red text-xs">4. 工時價值 ROI（估算）與回收期 (Productivity ROI)</div>
+                        <div class="font-bold text-red text-xs">4. 淨投資報酬率與回本週期 (Net ROI & Payback)</div>
                         <div style="font-family: monospace; font-size: 0.95rem; background: var(--slate-50); padding: 6px; border-radius: 4px; margin: 6px 0; font-weight: bold; color: var(--brand-red);">
-                            工時價值 ROI = [(V_saving - C) / C] × 100%<br>
-                            估算回收期 (月) = C / (V_saving / 12)
+                            ROI = [(V_saving - C) / C] × 100%<br>
+                            回本月數 = C / (V_saving / 12)
                         </div>
-                        <div class="text-2xs text-slate-500">評估軟體支出多久能由內部所釋放出的工時產能等值弭平。</div>
+                        <div class="text-2xs text-slate-500">評估資金投入多久可由工時價值完全打平。</div>
                     </div>
                 </div>
 
-                <!-- 顧問級邊界說明 -->
+                <!-- Strategic Note -->
                 <div style="background: var(--brand-yellow-light); border-left: 4px solid var(--brand-yellow); padding: 12px; border-radius: 6px; margin-top: 8px;">
-                    <div class="font-bold text-slate-900 text-xs">💡 顧問補充說明（生產力價值 vs. 帳面現金回報）：</div>
-                    <div class="text-2xs text-slate-600 mt-1 leading-relaxed">
-                        本試算屬於<strong>「工時價值 ROI (Productivity ROI)」</strong>，反映人力從例行行政移轉至高價值工作的估算價值，不等同帳面現金節省。若企業欲計算<strong>「會計帳面現金 ROI」</strong>，應僅納入可實際驗證的<strong>加班費降低、不補人、委外費降低、罰鍰或錯帳損失降低、融資成本降低</strong>等項目。
+                    <div class="font-bold text-slate-900 text-xs">💡 顧問補充說明（有形 vs. 無形回報）：</div>
+                    <div class="text-2xs text-slate-600 mt-1">
+                        本量化模型僅計算<strong>「直接作業人力工時釋放」</strong>之有形效益。指引所載之<strong>「錯帳率降低 80%」</strong>所避免之稅務補繳罰鍰、<strong>「應收帳款催收縮短 80%」</strong>之現金流利息效益，以及<strong>「庫存呆滯降低 15%~30%」</strong>之資金釋放，皆屬於附加價值，實際投資回報遠高於模型保守估值。
                     </div>
                 </div>
             </div>
@@ -2057,159 +2108,10 @@
             return matched;
         }
 
-        // Render Actionable Diagnosis Strategy Cards (P1 Upgrade)
-        function renderDiagnosisStrategy(matchedCount) {
-            const container = document.getElementById('strategy-cards-container');
-            if (!container) return;
-
-            let card1 = '', card2 = '', card3 = '';
-
-            if (currentModel === 'outsourced') {
-                card1 = `
-                    <div class="p-3 bg-white rounded-lg border border-emerald-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-emerald mb-1">
-                            <span>🟢 第一優先：建立結構化數位帳務</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>目前帳務全委外，缺乏內部結構化紀錄。建議優先導入輕量雲端記帳軟體，建立可被機器讀取的財務底層。
-                        </div>
-                    </div>
-                `;
-                card2 = `
-                    <div class="p-3 bg-white rounded-lg border border-amber-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-amber-700 mb-1">
-                            <span>🟡 第二優先：發票單據 OCR 自動化</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>以手機拍照辨識進銷項憑證，加速每期提供給事務所的發票整理工時達 70% 以上。
-                        </div>
-                    </div>
-                `;
-                card3 = `
-                    <div class="p-3 bg-white rounded-lg border border-red-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-red mb-1">
-                            <span>⚠️ 暫不建議：高階 AI 財務預測</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>因缺乏歷史結構化營運數據，直接購置高階分析工具容易失真，建議累積 3~6 個月數位帳務後再行評估。
-                        </div>
-                    </div>
-                `;
-            } else if (currentModel === 'excel') {
-                card1 = `
-                    <div class="p-3 bg-white rounded-lg border border-emerald-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-emerald mb-1">
-                            <span>🟢 第一優先：單據辨識 ＆ 報銷自動化</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>目前大量手動鍵入 Excel，單據登打與報銷審核屬於高頻、規則明確且最能立即節省 60%~80% 工時之工作。
-                        </div>
-                    </div>
-                `;
-                card2 = `
-                    <div class="p-3 bg-white rounded-lg border border-amber-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-amber-700 mb-1">
-                            <span>🟡 第二優先：銀行與應收帳款對帳</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>在發票數位化後導入資金對帳與催收機器人，可進一步大幅降低月底關帳工時與錯帳風險。
-                        </div>
-                    </div>
-                `;
-                card3 = `
-                    <div class="p-3 bg-white rounded-lg border border-blue-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-navy mb-1">
-                            <span>💡 下一步評估：輕量雲端總帳升級</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>逐步將零散的 Excel 轉移至具備自動切傳票功能的雲端系統，為未來經營分析打底。
-                        </div>
-                    </div>
-                `;
-            } else if (currentModel === 'software') {
-                card1 = `
-                    <div class="p-3 bg-white rounded-lg border border-emerald-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-emerald mb-1">
-                            <span>🟢 第一優先：前後端流程串接與自動對帳</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>已具備會計軟體基礎，應優先打通前端發票 OCR 匯入與銀行對帳單自動沖銷切傳票，消除孤島作業。
-                        </div>
-                    </div>
-                `;
-                card2 = `
-                    <div class="p-3 bg-white rounded-lg border border-amber-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-amber-700 mb-1">
-                            <span>🟡 第二優先：智慧稽核機器人 (24/7)</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>從傳統 5~10% 人工抽樣查帳提升為 100% 全量自動掃描，防止重複付款與合規漏洞。
-                        </div>
-                    </div>
-                `;
-                card3 = `
-                    <div class="p-3 bg-white rounded-lg border border-blue-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-navy mb-1">
-                            <span>💡 下一步評估：NLP 財會對話助理</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>支援主管以自然語言即時查詢毛利、存貨與損益指標，免除手動跨表排版。
-                        </div>
-                    </div>
-                `;
-            } else { // integrated
-                card1 = `
-                    <div class="p-3 bg-white rounded-lg border border-emerald-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-emerald mb-1">
-                            <span>🟢 第一優先：庫存需求與現金流預測</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>已整合 ERP/POS，具備高品質資料底層，應導入機器學習動態計算安全庫存水位與資金斷鏈預警。
-                        </div>
-                    </div>
-                `;
-                card2 = `
-                    <div class="p-3 bg-white rounded-lg border border-amber-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-amber-700 mb-1">
-                            <span>🟡 第二優先：採購詢比價與多情境模擬</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>自動化採購比價流程，並以 AI Copilot 進行營運情境敏感度分析與決策支援。
-                        </div>
-                    </div>
-                `;
-                card3 = `
-                    <div class="p-3 bg-white rounded-lg border border-blue-300 shadow-sm">
-                        <div class="flex items-center gap-1 text-xs font-bold text-navy mb-1">
-                            <span>🛡️ 常態維運：AI 治理與資安稽核</span>
-                        </div>
-                        <div class="text-2xs text-slate-700 leading-relaxed">
-                            <strong>原因：</strong>落實付款前雙軌覆核機制、機敏數據遮罩與供應商退場資料備份機制。
-                        </div>
-                    </div>
-                `;
-            }
-
-            container.innerHTML = card1 + card2 + card3;
-        }
-
         function renderMatchedTools() {
             const matched = getMatchedToolsList();
             const tbody = document.getElementById('matched-table-body');
-            const statMatchCountEl = document.getElementById('stat-match-count');
-            const statMatchTitleEl = document.getElementById('stat-match-title');
-
-            // P0: Dynamic Zero State & Guidance
-            if (selectedPains.length === 0) {
-                if (statMatchTitleEl) statMatchTitleEl.innerText = "診斷引導狀態";
-                if (statMatchCountEl) statMatchCountEl.innerHTML = `<span style="font-size:1.1rem; color:var(--brand-yellow);">請完成 3 步驟</span>`;
-            } else {
-                if (statMatchTitleEl) statMatchTitleEl.innerText = "匹配推薦結果";
-                if (statMatchCountEl) statMatchCountEl.innerHTML = `<span>${matched.length} 款適用工具</span>`;
-            }
-
-            // Render Diagnosis Strategy Cards (P1)
-            renderDiagnosisStrategy(matched.length);
+            document.getElementById('stat-match-count').innerText = `${matched.length} 款`;
 
             if (matched.length === 0) {
                 tbody.innerHTML = `
@@ -2219,7 +2121,7 @@
                                 <svg class="icon text-slate-400" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
                                 目前條件下無匹配工具
                             </div>
-                            <div class="text-xs" style="margin-top: 4px;">請嘗試放寬篩選條件或於上方勾選目前面臨的營運痛點。</div>
+                            <div class="text-xs" style="margin-top: 4px;">請嘗試放寬篩選條件或於上方勾選更多營運痛點項目。</div>
                         </td>
                     </tr>
                 `;
@@ -2327,40 +2229,7 @@
             tbody.innerHTML = rows;
         }
 
-        // Sensitivity Scenario Switcher (P0 Upgrade)
-        function setScenario(efficiencyVal, label) {
-            document.getElementById('input-efficiency').value = efficiencyVal;
-            
-            [30, 50, 75].forEach(val => {
-                const btn = document.getElementById('btn-scen-' + val);
-                if (btn) {
-                    if (val === efficiencyVal) {
-                        btn.className = 'btn btn-ghost text-2xs p-1 text-navy border-2 border-navy font-bold bg-blue-50';
-                    } else {
-                        btn.className = 'btn btn-ghost text-2xs p-1 text-slate-600 border border-slate-300';
-                    }
-                }
-            });
-
-            calculateROI();
-        }
-
-        function manualEfficiencyChange() {
-            const val = parseInt(document.getElementById('input-efficiency').value);
-            [30, 50, 75].forEach(v => {
-                const btn = document.getElementById('btn-scen-' + v);
-                if (btn) {
-                    if (v === val) {
-                        btn.className = 'btn btn-ghost text-2xs p-1 text-navy border-2 border-navy font-bold bg-blue-50';
-                    } else {
-                        btn.className = 'btn btn-ghost text-2xs p-1 text-slate-600 border border-slate-300';
-                    }
-                }
-            });
-            calculateROI();
-        }
-
-        // ROI Calculations (P0 Rigorous Formulation)
+        // ROI Calculations
         function calculateROI() {
             const staff = parseInt(document.getElementById('input-staff').value);
             const salary = parseInt(document.getElementById('input-salary').value);
@@ -2368,18 +2237,13 @@
             const gain = parseInt(document.getElementById('input-efficiency').value);
             const cost = parseInt(document.getElementById('input-cost').value);
 
-            let scenLabel = '';
-            if (gain === 30) scenLabel = ' (保守)';
-            else if (gain === 50) scenLabel = ' (一般)';
-            else if (gain === 75) scenLabel = ' (高自動化)';
-
             document.getElementById('lbl-staff').innerText = `${staff} 人`;
             document.getElementById('lbl-salary').innerText = `NT$ ${salary.toLocaleString()}`;
             document.getElementById('lbl-hours').innerText = `${hours} 小時`;
-            document.getElementById('lbl-efficiency').innerText = `${gain}%${scenLabel}`;
+            document.getElementById('lbl-efficiency').innerText = `${gain}%`;
             document.getElementById('lbl-cost').innerText = `NT$ ${cost.toLocaleString()}`;
 
-            const hourlyRate = salary / 160; // 簡化人力時薪假設
+            const hourlyRate = (salary * 12) / 2080;
             const monthlySavedHours = staff * hours * (gain / 100);
             const annualSavedHours = Math.round(monthlySavedHours * 12);
             const annualLaborSaving = Math.round(annualSavedHours * hourlyRate);
@@ -2389,10 +2253,10 @@
             const paybackMonths = annualLaborSaving > 0 ? ((cost / (annualLaborSaving / 12))).toFixed(1) : '無法回收';
 
             document.getElementById('out-saved-hours').innerText = `${annualSavedHours.toLocaleString()} 小時`;
-            document.getElementById('out-fte').innerText = `相當於釋放 ${(annualSavedHours / 1920).toFixed(2)} 個全職人力 (FTE) 價值`;
+            document.getElementById('out-fte').innerText = `相當於釋放 ${(annualSavedHours / 2080).toFixed(1)} 個全職人力 (FTE)`;
             document.getElementById('out-saving-money').innerText = `NT$ ${annualLaborSaving.toLocaleString()}`;
-            document.getElementById('out-hourly-rate').innerText = `人力時薪基準約 NT$ ${Math.round(hourlyRate)} / hr`;
-            document.getElementById('out-roi-pill').innerText = `工時價值 ROI（估算）：${roiPercent}%`;
+            document.getElementById('out-hourly-rate').innerText = `工時價值基準約 NT$ ${Math.round(hourlyRate)} / hr`;
+            document.getElementById('out-roi-pill').innerText = `ROI：${roiPercent}%`;
             document.getElementById('out-cost-summary').innerText = `NT$ ${cost.toLocaleString()}`;
             document.getElementById('out-saving-summary').innerText = `+ NT$ ${annualLaborSaving.toLocaleString()}`;
             document.getElementById('out-payback').innerText = `${paybackMonths} 個月`;
@@ -2454,52 +2318,7 @@
         }
 
         // Init on DOM ready
-        
-        // First-Time Visitor Onboarding Logic
-        const ONBOARDING_KEY = 'sme_ai_finance_onboarding_dismissed_v1';
-
-        function checkOnboardingPopup() {
-            try {
-                const isDismissed = localStorage.getItem(ONBOARDING_KEY);
-                if (!isDismissed) {
-                    // Show modal on first entry
-                    const modal = document.getElementById('onboarding-modal');
-                    if (modal) modal.style.display = 'flex';
-                }
-            } catch (e) {
-                // If localStorage is blocked in sandboxed iframe, show gently
-                const modal = document.getElementById('onboarding-modal');
-                if (modal) modal.style.display = 'flex';
-            }
-        }
-
-        function closeOnboardingModal() {
-            const chk = document.getElementById('chk-dont-show-onboarding');
-            if (chk && chk.checked) {
-                try {
-                    localStorage.setItem(ONBOARDING_KEY, 'true');
-                } catch (e) {}
-            }
-            const modal = document.getElementById('onboarding-modal');
-            if (modal) modal.style.display = 'none';
-        }
-
-        function onboardingStartDiagnostic() {
-            closeOnboardingModal();
-            switchTab('diagnostic');
-            const step1 = document.getElementById('opt-ind-manufacturing');
-            if (step1) {
-                step1.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
-
-        function onboardingExploreTools() {
-            closeOnboardingModal();
-            switchTab('matrix');
-        }
-
         window.addEventListener('DOMContentLoaded', () => {
-            checkOnboardingPopup();
             renderPainChecklist();
             renderMatchedTools();
             calculateROI();
