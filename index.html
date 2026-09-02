@@ -759,7 +759,7 @@
     <div class="print-header">
         <h1 style="color: #000079; font-size: 16pt; font-weight: bold;">中小企業 AI 財務工具選擇與財會模式診斷分析報告</h1>
         <div style="font-size: 9.5pt; color: #64748b; margin-top: 4px;">
-            生成日期：<span id="print-date"></span> | 依據115年中小微企業碳健檢及AI財務培力計畫
+            生成日期：<span id="print-date"></span> | 本工具為示範/探索用途，不代表主管機關或計畫之採購推薦、認證或背書
         </div>
     </div>
 
@@ -772,7 +772,7 @@
                     <div class="text-2xs font-semibold tracking-wider uppercase text-slate-300 flex items-center gap-1.5">
                         <span>Strategic Advisory</span>
                         <span class="text-yellow">•</span>
-                        <span>115年中小微企業碳健檢及AI財務培力計畫</span>
+                        <span>示範/探索用途</span>
                     </div>
                     <h1 class="text-lg md:text-xl font-black tracking-tight text-white" style="margin-top: 2px;">
                         中小企業 AI 財務工具選擇&財會模式診斷系統
@@ -999,7 +999,8 @@
                             <span class="tag-pill bg-navy text-white">步驟 4</span>
                             <h3 class="text-base md:text-lg font-bold text-slate-900">推薦適合的工具與方案</h3>
                         </div>
-                        <p class="text-xs text-slate-500" style="margin-top: 2px;">依據所選產業、成熟度及痛點自動篩選，含價格行情與預期效益指標。</p>
+                        <p class="text-xs text-slate-500" style="margin-top: 2px;">依據所選產業、成熟度及痛點自動篩選，呈現價格行情與情境效益示例。</p>
+                        <p class="text-xs text-slate-500" style="margin-top: 6px; line-height: 1.5;">資料更新日：2026年9月2日；資料來源：公開產品資訊與廠商公開資料彙整。價格以廠商最新報價為準，未列入不代表不適用。</p>
                         <div class="mobile-scroll-hint">
                             <span>👉 左右滑動查看完整報價與效益</span>
                         </div>
@@ -1024,7 +1025,7 @@
                                 <th style="width: 150px;">廠商 / 工具名稱</th>
                                 <th>核心功能與適用情境</th>
                                 <th style="width: 170px;">價格行情 (新台幣)</th>
-                                <th>預期量化效益 (ROI)</th>
+                                <th>情境效益示例（需驗證）</th>
                                 <th style="width: 120px; text-align: center;">導入類型</th>
                             </tr>
                         </thead>
@@ -1343,7 +1344,7 @@
                         </div>
 
                         <div style="background: var(--brand-yellow-light); border-left: 5px solid var(--brand-yellow); padding: 12px; border-radius: 8px; font-size: 0.9rem; color: var(--slate-700); line-height: 1.5;">
-                            <strong>效益備註：</strong>此模型僅計入直接人工作業工時節省，尚未計入因<strong>「錯帳率降低 80%」</strong>、<strong>「報銷審核縮短 5 倍」</strong>以及<strong>「現金流危機預警」</strong>所避免的潛在營運與稅務風險損失。
+                            <strong>效益備註：</strong>本頁所列成效均為<strong>情境假設／示例</strong>，須以企業實測與實際報價驗證。本模型僅試算直接人工作業的可釋放工時價值；錯帳降低、審核效率或現金流改善等可能效益，未納入本公式。
                         </div>
                     </div>
                 </div>
@@ -1597,7 +1598,7 @@
             </div>
 
             <div class="space-y-4 text-xs text-slate-700" style="line-height: 1.65;">
-                <p>本試算模型採用企業顧問界標準之<strong>「工時節省價值估算」</strong>進行量化建模，評估導入 AI 自動化前後之淨財務回報與回本週期。</p>
+                <p>本試算模型以<strong>「工時價值估算」</strong>作為情境試算，用於協助比較可能的導入方向與估算回收期；結果須以企業實測、實際報價及內部決策流程驗證。</p>
 
                 <!-- Parameter Definitions Table -->
                 <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; padding: 14px;">
@@ -1631,28 +1632,28 @@
                     </div>
 
                     <div style="background: white; border: 1.5px solid var(--slate-200); border-radius: 8px; padding: 12px; border-left: 4px solid #047857;">
-                        <div class="font-bold text-emerald text-xs">3. 年化工時財務效益 (Annual Saving, V_saving)</div>
+                        <div class="font-bold text-emerald text-xs">3. 年化可釋放工時價值 (Annual Labor Value, V_saving)</div>
                         <div style="font-family: monospace; font-size: 0.95rem; background: var(--slate-50); padding: 6px; border-radius: 4px; margin: 6px 0; font-weight: bold; color: #047857;">
                             V_saving = H_saved × R (NT$/年)
                         </div>
-                        <div class="text-2xs text-slate-500">將節省之作業工時乘以人員時薪價值。</div>
+                        <div class="text-2xs text-slate-500">將可釋放之作業工時乘以人員時薪價值；工時價值不等於實際現金節省。</div>
                     </div>
 
                     <div style="background: white; border: 1.5px solid var(--slate-200); border-radius: 8px; padding: 12px; border-left: 4px solid var(--brand-red);">
-                        <div class="font-bold text-red text-xs">4. 淨投資報酬率與回本週期 (Net ROI & Payback)</div>
+                        <div class="font-bold text-red text-xs">4. 工時價值 ROI 與估算回收期 (Estimated ROI & Payback)</div>
                         <div style="font-family: monospace; font-size: 0.95rem; background: var(--slate-50); padding: 6px; border-radius: 4px; margin: 6px 0; font-weight: bold; color: var(--brand-red);">
                             ROI = [(V_saving - C) / C] × 100%<br>
                             回本月數 = C / (V_saving / 12)
                         </div>
-                        <div class="text-2xs text-slate-500">評估資金投入多久可由工時價值完全打平。</div>
+                        <div class="text-2xs text-slate-500">以工時價值估算投入可能的回收時間，不代表實際現金回收或保證成果。</div>
                     </div>
                 </div>
 
                 <!-- Strategic Note -->
                 <div style="background: var(--brand-yellow-light); border-left: 4px solid var(--brand-yellow); padding: 12px; border-radius: 6px; margin-top: 8px;">
-                    <div class="font-bold text-slate-900 text-xs">💡 顧問補充說明（有形 vs. 無形回報）：</div>
+                    <div class="font-bold text-slate-900 text-xs">💡 試算限制與使用提醒：</div>
                     <div class="text-2xs text-slate-600 mt-1">
-                        本量化模型僅計算<strong>「直接作業人力工時釋放」</strong>之有形效益。指引所載之<strong>「錯帳率降低 80%」</strong>所避免之稅務補繳罰鍰、<strong>「應收帳款催收縮短 80%」</strong>之現金流利息效益，以及<strong>「庫存呆滯降低 15%~30%」</strong>之資金釋放，皆屬於附加價值，實際投資回報遠高於模型保守估值。
+                        本量化模型僅計算<strong>「直接作業人力工時釋放」</strong>的情境價值，<strong>工時價值不等於現金節省</strong>。錯帳降低、催收效率、庫存改善與資金風險等效益，均屬可能的附加價值，須以企業實測、實際導入範圍與實際報價驗證；本工具不保證任何投資回報或營運成果。
                     </div>
                 </div>
             </div>
@@ -1666,15 +1667,15 @@
 
     <!-- Footer -->
     <footer class="no-print" style="background: #0f172a; color: #94a3b8; font-size: 0.8rem; padding: 24px 0; border-top: 1px solid #1e293b;">
-        <div class="container flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left">
-            <div class="flex items-center gap-2">
+        <div class="container flex flex-col gap-2 text-center sm:text-left">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
                 <span class="font-bold text-white">中小企業 AI 財務工具選擇&財會模式診斷系統</span>
-                <span>|</span>
-                <span>115年中小微企業碳健檢及AI財務培力計畫</span>
+                <span class="hidden sm:inline">|</span>
+                <span>示範／探索用途</span>
             </div>
-            <div style="font-size: 0.75rem;">
-                決策原則：先價值 → 再契合 → 最後風險 • 試點先行
-            </div>
+            <div style="font-size: 0.75rem; line-height: 1.55;">本工具為示範/探索用途，不代表主管機關或計畫之採購推薦、認證或背書。資料更新日：2026年9月2日；資料來源：公開產品資訊與廠商公開資料彙整；價格以廠商最新報價為準，未列入不代表不適用。</div>
+            <div style="font-size: 0.75rem; line-height: 1.55;">本網站不蒐集試算輸入；請勿輸入客戶、薪資、帳號或未公開財務資料。</div>
+            <div style="font-size: 0.75rem; line-height: 1.55;">© 2026 本工具內容保留所有權利｜版本：樣式 A 風險調整版 v1.0｜使用限制：僅供示範、探索與內部評估；未經權利人書面同意，不得重製、改作、散布或作為對外商業宣稱。</div>
         </div>
     </footer>
 
